@@ -1,0 +1,82 @@
+{
+  "project_info": {
+    "project_number": "292241772242",
+    "project_id": "nithyaevent-c03d2",
+    "storage_bucket": "nithyaevent-c03d2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:292241772242:android:5e04e1d574c1fcb6e2670b",
+        "android_client_info": {
+          "package_name": "com.nithyaevents.userapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "292241772242-mulrm38taem9d53n5ljko3moi02h1bb3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB7MrzjgVVkPGQ_smy4FOL1SJR-_Hy8nps"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "292241772242-mulrm38taem9d53n5ljko3moi02h1bb3.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "292241772242-gqoarmou93n6tvg5t1bsigqp8alqgevq.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.nithyaeventsuser"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:292241772242:android:0ca57071c82d8de3e2670b",
+        "android_client_info": {
+          "package_name": "com.nithyaeventsuser"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "292241772242-mulrm38taem9d53n5ljko3moi02h1bb3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB7MrzjgVVkPGQ_smy4FOL1SJR-_Hy8nps"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "292241772242-mulrm38taem9d53n5ljko3moi02h1bb3.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "292241772242-gqoarmou93n6tvg5t1bsigqp8alqgevq.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.nithyaeventsuser"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

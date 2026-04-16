@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(\"C:/Users/Asrock/AppData/Local/Android/Sdk/platform-tools/adb.exe\" devices:*)",
+      "Bash(npx react-native:*)",
+      "Bash(netstat -ano)",
+      "Bash(tasklist //FI \"PID eq 8676\")",
+      "Bash(curl -s http://localhost:8081/status)",
+      "Bash(ls gradlew*)",
+      "Bash(./gradlew app:installDebug -PreactNativeDevServerPort=8081)",
+      "Read(//c/Users/Asrock/AppData/Local/Android/Sdk/cmdline-tools/**)",
+      "Read(//c/Users/Asrock/AppData/Local/Android/Sdk/ndk/**)",
+      "Bash(grep -r \"shared_storage\\\\|storage-android\" node_modules/@react-native-async-storage/async-storage/android/*.gradle)",
+      "Read(//c/Users/Asrock/AppData/Local/Android/Sdk/platforms/**)",
+      "Read(//c/Users/Asrock/AppData/Local/Android/Sdk/build-tools/**)",
+      "Bash(\"C:/Users/Asrock/AppData/Local/Android/Sdk/platform-tools/adb.exe\" shell:*)",
+      "Bash(./gradlew app:installDebug -PreactNativeDevServerPort=8081 -PreactNativeArchitectures=arm64-v8a)",
+      "Bash(\"C:/Users/Asrock/AppData/Local/Android/Sdk/platform-tools/adb.exe\" reverse:*)",
+      "Bash(\"C:/Users/Asrock/AppData/Local/Android/Sdk/platform-tools/adb.exe\" logcat:*)"
+    ]
+  }
+}

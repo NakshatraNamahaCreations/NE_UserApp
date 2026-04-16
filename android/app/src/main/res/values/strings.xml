@@ -1,3 +1,6 @@
 <resources>
-    <string name="app_name">NithyaEventsUser</string>
+    <string name="app_name">NITHYAEVENT</string>  
+    <string name="facebook_app_id">fb1082628756970102</string>
+    <!-- <string name="fb_login_protocol_scheme">f242315a6d392d23b9635fe1db7c9a78</string> -->
+    <string name="facebook_client_token">b155bca7b97c09c1e48190534d23de19</string>
 </resources>
