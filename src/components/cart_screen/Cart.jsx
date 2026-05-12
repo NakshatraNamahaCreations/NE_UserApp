@@ -37,6 +37,7 @@ import {
   removeFromServiceCart,
 } from '../../state-management/serviceCartSlice';
 import { useNavigation } from '@react-navigation/native';
+import { formatAmount } from '../../utilities/formatAmount';
 // import {Calendar} from 'react-native-calendars';
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
 import { useUserContext } from '../../utilities/UserContext';
@@ -629,7 +630,7 @@ export default function Cart() {
 
                       <View style={{ marginTop: 7 }}>
                         <Text style={styles.itemsPrices}>
-                          ₹ {item.totalPrice}/day
+                          ₹{formatAmount(item.totalPrice)}/day
                         </Text>
                       </View>
                       <View style={styles.actionFlex}>
@@ -720,7 +721,7 @@ export default function Cart() {
 
                       <View style={{ marginTop: 7 }}>
                         <Text style={styles.itemsPrices}>
-                          ₹ {item.totalPrice}/day
+                          ₹{formatAmount(item.totalPrice)}/day
                         </Text>
                       </View>
                       <View style={styles.actionFlex}>
@@ -792,7 +793,7 @@ export default function Cart() {
 
                       <View style={{ marginTop: 7 }}>
                         <Text style={styles.itemsPrices}>
-                          ₹ {item.totalPrice}/day
+                          ₹{formatAmount(item.totalPrice)}/day
                         </Text>
                       </View>
                       <View style={styles.actionFlex}>
@@ -1702,7 +1703,7 @@ export default function Cart() {
                         size={13}
                         color="black"
                       /> */}
-                      {cartValue.toFixed(2)}
+                      {formatAmount(cartValue, 2)}
                     </Text>
                   </View>
                 </View>
@@ -1771,7 +1772,7 @@ export default function Cart() {
                         color="black"
                       /> */}
                       {/* number of days with cart value */}
-                      {total.toFixed(2)}
+                      {formatAmount(total, 2)}
                     </Text>
                   </View>
                 </View>
@@ -1807,7 +1808,7 @@ export default function Cart() {
                         size={13}
                         color="black"
                       />{" "} */}
-                          {tdsDeduction.toFixed(2)}
+                          {formatAmount(tdsDeduction, 2)}
                         </Text>
                       </View>
                     </View>
@@ -1841,7 +1842,7 @@ export default function Cart() {
                             fontSize: 12,
                           }}>
                           {/* Amount After TDS Deduction */}
-                          {amountAfterTDSDeduction.toFixed(2)}
+                          {formatAmount(amountAfterTDSDeduction, 2)}
                         </Text>
                       </View>
                     </View>
@@ -1872,7 +1873,7 @@ export default function Cart() {
                         textAlign: 'right',
                         fontSize: 12,
                       }}>
-                      {gst.toFixed(2)}
+                      {formatAmount(gst, 2)}
                     </Text>
                   </View>
                 </View> */}
@@ -1900,7 +1901,7 @@ export default function Cart() {
                         fontSize: 12,
                         textAlign: 'right',
                       }}>
-                      {calculateTax.toFixed(2)}
+                      {formatAmount(calculateTax, 2)}
                     </Text>
                   </View>
                 </View>
@@ -1928,7 +1929,7 @@ export default function Cart() {
                         fontSize: 12,
                         textAlign: 'right',
                       }}>
-                      {calculateTax.toFixed(2)}
+                      {formatAmount(calculateTax, 2)}
                     </Text>
                   </View>
                 </View>
@@ -1956,7 +1957,7 @@ export default function Cart() {
                         textAlign: 'right',
                         fontSize: 12,
                       }}>
-                      {subTotal.toFixed(2)}
+                      {formatAmount(subTotal, 2)}
                     </Text>
                   </View>
                 </View> */}
@@ -1985,7 +1986,7 @@ export default function Cart() {
                         textAlign: 'right',
                         fontSize: 12,
                       }}>
-                      {gst.toFixed(2)}
+                      {formatAmount(gst, 2)}
                     </Text>
                   </View>
                 </View> */}
@@ -2032,7 +2033,7 @@ export default function Cart() {
                         size={13}
                         color="black"
                       />
-                      {grandTotal.toFixed(2)}
+                      {formatAmount(grandTotal, 2)}
                     </Text>
                   </View>
                 </View>
@@ -2126,7 +2127,7 @@ export default function Cart() {
                       fontFamily: 'Montserrat-SemiBold',
                       fontSize: 15,
                     }}>
-                    ₹{grandTotal.toFixed(2)}
+                    ₹{formatAmount(grandTotal, 2)}
                   </Text>
                   <Text
                     style={{

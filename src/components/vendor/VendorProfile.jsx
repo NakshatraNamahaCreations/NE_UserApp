@@ -14,7 +14,7 @@ import {
   Alert,
   StatusBar,
 } from 'react-native';
-import React, {useEffect, useRef, useState} from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 // import Octicons from 'react-native-vector-icons/Octicons';
@@ -22,18 +22,19 @@ import Feather from 'react-native-vector-icons/Feather';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 // import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
-import {Modal} from 'react-native-paper';
-import {apiUrl} from '../../api-services/api-constants';
+import { Modal } from 'react-native-paper';
+import { apiUrl } from '../../api-services/api-constants';
 import axios from 'axios';
-import {useNavigation, useRoute} from '@react-navigation/native';
-import {useUserContext} from '../../utilities/UserContext';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { useUserContext } from '../../utilities/UserContext';
 import StarRating from '../Ratings/StarRating';
 import THEMECOLOR from '../../utilities/color';
 import useBackHandler from '../../utilities/useBackHandler';
-import {SafeAreaView} from 'react-native-safe-area-context';
-import {useProductContext} from '../../utilities/AvailableProduct';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useProductContext } from '../../utilities/AvailableProduct';
+import { formatAmount } from '../../utilities/formatAmount';
 
-const {width} = Dimensions.get('window');
+const { width } = Dimensions.get('window');
 
 export default function VendorProfile() {
   useBackHandler();
@@ -41,7 +42,7 @@ export default function VendorProfile() {
   const navigation = useNavigation();
   const vendor = route.params.vendorProfile;
   const [isWishlist, setIsWishlist] = useState(false);
-  const {userDataFromContext} = useUserContext();
+  const { userDataFromContext } = useUserContext();
   // console.log('vendor profile component===', vendor);
   const animatedValue = useRef(new Animated.Value(0)).current;
   const [loading, setLoading] = useState(false);
@@ -56,9 +57,9 @@ export default function VendorProfile() {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [filteredProducts, setFilteredProducts] = useState([]);
   const [isReviewAdded, setIsReviewAdded] = useState(false);
-  const {availableProducts} = useProductContext(null);
+  const { availableProducts } = useProductContext(null);
 
-  const asterisk = () => <Text style={{color: '#f44336'}}>*</Text>;
+  const asterisk = () => <Text style={{ color: '#f44336' }}>*</Text>;
 
   const categories = [
     {
@@ -124,7 +125,7 @@ export default function VendorProfile() {
   useEffect(() => {
     const fetchData = async () => {
       setLoading(true);
-      try { 
+      try {
         const vendorRes = await axios.get(
           `${apiUrl.BASEURL}${apiUrl.GET_VENDOR_PROFILE}${vendor._id}`,
         );
@@ -174,7 +175,7 @@ export default function VendorProfile() {
     inputRange: [0, 1],
     outputRange: [1, 1.2],
   });
- 
+
   const writeReview = async () => {
     if (isReviewAdded) return setIsReviewAdded(true);
     if (!rating) {
@@ -186,7 +187,7 @@ export default function VendorProfile() {
         url: `${apiUrl.WRITE_VENDORS_REVIEW}${vendor._id}`,
         method: 'put',
         baseURL: apiUrl.BASEURL,
-        headers: {'Content-Type': 'application/json'},
+        headers: { 'Content-Type': 'application/json' },
         data: {
           user_id: userDataFromContext?._id,
           user_name: userDataFromContext?.username,
@@ -239,7 +240,7 @@ export default function VendorProfile() {
   };
 
   useEffect(() => {
-    const subscription = Dimensions.addEventListener('change', ({window}) => {
+    const subscription = Dimensions.addEventListener('change', ({ window }) => {
       console.log('Screen dimensions changed:', window);
     });
     return () => {
@@ -249,30 +250,32 @@ export default function VendorProfile() {
 
   if (loadProducts) {
     return (
-      <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
         <ActivityIndicator size="large" color={THEMECOLOR.mainColor} />
       </View>
     );
   }
 
   return (
-    <SafeAreaView  style={{height: '100%', backgroundColor: 'white'}}>
+    <SafeAreaView style={{ height: '100%', backgroundColor: 'white' }}>
       <StatusBar translucent barStyle="dark-content" />
-     
+
       <View style={styles.container}>
-             <View
-               style={{
-                 flexDirection: 'row', 
-                 alignItems: 'center',
-                 paddingHorizontal: 10,
-                 paddingVertical: 5,
-               }}>
-               <TouchableOpacity
-                 style={{marginRight: 25}}
-                 onPress={() => navigation.goBack()}>
-                  <AntDesign name="arrowleft" size={23} color="black" />
-               </TouchableOpacity> 
-               </View>
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            paddingHorizontal: 10,
+            paddingVertical: 5,
+          }}
+        >
+          <TouchableOpacity
+            style={{ marginRight: 25 }}
+            onPress={() => navigation.goBack()}
+          >
+            <AntDesign name="arrowleft" size={23} color="black" />
+          </TouchableOpacity>
+        </View>
         <ScrollView>
           <View
             style={{
@@ -281,22 +284,26 @@ export default function VendorProfile() {
               borderBottomRightRadius: 20,
               padding: 15,
               paddingTop: 25,
-            }}>
+            }}
+          >
             <View
               style={{
                 flexDirection: 'row',
                 alignItems: 'center',
-              }}>
+              }}
+            >
               <View
                 style={{
                   flex: 0.5,
                   marginRight: 10,
-                }}>
+                }}
+              >
                 <Text style={styles.profileText}>{vendor.shop_name} </Text>
                 <View
                   style={{
                     justifyContent: 'space-between',
-                  }}>
+                  }}
+                >
                   <Text style={styles.profileHelperText}>
                     {vendor.address[0]?.cityDownVillage}
                   </Text>
@@ -309,7 +316,8 @@ export default function VendorProfile() {
                     marginTop: 5,
                     borderRadius: 5,
                     paddingVertical: 3,
-                  }}>
+                  }}
+                >
                   <MaterialCommunityIcons
                     name={'star-box'}
                     size={20}
@@ -327,7 +335,8 @@ export default function VendorProfile() {
                       marginTop: 5,
                       textDecorationStyle: 'solid',
                       textDecorationLine: 'underline',
-                    }}>
+                    }}
+                  >
                     Write Review
                   </Text>
                 </TouchableOpacity>
@@ -338,7 +347,8 @@ export default function VendorProfile() {
                   flex: 0.5,
                   justifyContent: 'flex-end',
                   alignItems: 'flex-end',
-                }}>
+                }}
+              >
                 <Image
                   style={{
                     width: 70,
@@ -348,22 +358,23 @@ export default function VendorProfile() {
                   source={{
                     uri: vendor.shop_image_or_logo,
                   }}
-                /> 
+                />
               </View>
             </View>
           </View>
           <View style={styles.profile}>
-            <View style={{marginLeft: 10}}>
+            <View style={{ marginLeft: 10 }}>
               <Text
                 style={{
                   fontSize: 15,
                   color: 'black',
                   textAlign: 'center',
                   fontFamily: 'Montserrat-Bold',
-                }}>
+                }}
+              >
                 <Ionicons name="flower-outline" size={10} color="black" /> ITEMS{' '}
                 <Ionicons name="flower-outline" size={10} color="black" />
-              </Text> 
+              </Text>
             </View>
             {product?.length === 0 ? (
               <Text
@@ -373,20 +384,23 @@ export default function VendorProfile() {
                   textAlign: 'center',
                   fontFamily: 'Montserrat-Medium',
                   marginTop: 20,
-                }}>
+                }}
+              >
                 No items found
               </Text>
             ) : (
-              <View style={{marginTop: 15}}>
+              <View style={{ marginTop: 15 }}>
                 <View
                   style={{
                     flexDirection: 'row',
                     marginVertical: 10,
                     marginLeft: 5,
-                  }}>
+                  }}
+                >
                   <ScrollView
                     horizontal={true}
-                    showsHorizontalScrollIndicator={true}>
+                    showsHorizontalScrollIndicator={true}
+                  >
                     {categories.map((item, index) => (
                       <TouchableOpacity
                         key={index}
@@ -401,7 +415,8 @@ export default function VendorProfile() {
                               : 'white',
                           borderRadius: 7,
                           padding: 10,
-                        }}>
+                        }}
+                      >
                         <Text
                           style={{
                             color:
@@ -411,7 +426,8 @@ export default function VendorProfile() {
                             fontSize: 13,
                             fontFamily: 'Montserrat-SemiBold',
                             textAlign: 'center',
-                          }}>
+                          }}
+                        >
                           {item.categoryName}
                         </Text>
                       </TouchableOpacity>
@@ -430,14 +446,16 @@ export default function VendorProfile() {
                             navigation.navigate('ProductDetails', {
                               item: ele,
                             })
-                          }>
+                          }
+                        >
                           <View
                             style={{
                               flexDirection: 'row',
                               margin: 10,
                               marginBottom: 3,
-                            }}>
-                            <View style={{padding: 5, flex: 0.6}}>
+                            }}
+                          >
+                            <View style={{ padding: 5, flex: 0.6 }}>
                               <Text
                                 numberOfLines={2}
                                 style={{
@@ -446,7 +464,8 @@ export default function VendorProfile() {
                                   // fontWeight: '500',
                                   marginBottom: 1,
                                   fontFamily: 'Montserrat-SemiBold',
-                                }}>
+                                }}
+                              >
                                 {ele.product_name}
                               </Text>
                               <View style={styles.ratingContainer}>
@@ -463,8 +482,9 @@ export default function VendorProfile() {
                                   color: 'black',
                                   fontFamily: 'Montserrat-SemiBold',
                                   marginTop: 10,
-                                }}>
-                                ₹{ele.product_price}
+                                }}
+                              >
+                                ₹{formatAmount(ele.product_price)}/day
                               </Text>
                               <Text
                                 style={{
@@ -472,11 +492,12 @@ export default function VendorProfile() {
                                   color: '#e91e63',
                                   fontFamily: 'Montserrat-SemiBold',
                                   marginTop: 5,
-                                }}>
+                                }}
+                              >
                                 {ele.product_category}
                               </Text>
                             </View>
-                            <View style={{flex: 0.4}}>
+                            <View style={{ flex: 0.4 }}>
                               {ele.product_image &&
                               ele.product_image.length > 0 ? (
                                 <Image
@@ -500,12 +521,14 @@ export default function VendorProfile() {
                                     alignItems: 'center',
                                     backgroundColor: '#f3f3f3',
                                     borderRadius: 10,
-                                  }}>
+                                  }}
+                                >
                                   <Text
                                     style={{
                                       color: '#ccc',
                                       fontFamily: 'Montserrat-SemiBold',
-                                    }}>
+                                    }}
+                                  >
                                     No Image
                                   </Text>
                                 </View>
@@ -519,7 +542,8 @@ export default function VendorProfile() {
                                 borderColor: 'black',
                                 borderStyle: 'dotted',
                                 margin: 10,
-                              }}></View>
+                              }}
+                            ></View>
                           )}
                         </Pressable>
                       );
@@ -533,14 +557,15 @@ export default function VendorProfile() {
                       textAlign: 'center',
                       fontFamily: 'Montserrat-Medium',
                       marginTop: 20,
-                    }}>
+                    }}
+                  >
                     {`No Products available in ${selectedCategory}`}
                   </Text>
                 )}
               </View>
             )}
           </View>
-          
+
           {loading && (
             <View style={styles.overlay}>
               <ActivityIndicator size="large" color="#0000ff" />
@@ -552,12 +577,14 @@ export default function VendorProfile() {
         visible={isModalVisible}
         style={{
           backgroundColor: 'white',
-        }}>
-         <ScrollView>
+        }}
+      >
+        <ScrollView>
           <View
             style={{
               paddingHorizontal: 20,
-            }}>
+            }}
+          >
             <Image
               style={{
                 width: 100,
@@ -569,14 +596,15 @@ export default function VendorProfile() {
                 uri: `${vendor.shop_image_or_logo}`,
               }}
             />
-            <View style={{marginVertical: 15}}>
+            <View style={{ marginVertical: 15 }}>
               <Text
                 style={{
                   fontSize: 18,
                   color: 'black',
                   textAlign: 'center',
                   fontFamily: 'Montserrat-SemiBold',
-                }}>
+                }}
+              >
                 {`How was your shopping with ${vendor.shop_name}?`}
               </Text>
               <Text
@@ -586,7 +614,8 @@ export default function VendorProfile() {
                   color: 'black',
                   textAlign: 'center',
                   fontFamily: 'Montserrat-Medium',
-                }}>
+                }}
+              >
                 Rate your experience
               </Text>
               <View
@@ -594,11 +623,13 @@ export default function VendorProfile() {
                   flexDirection: 'row',
                   justifyContent: 'center',
                   marginTop: 15,
-                }}>
-                {Array.from({length: 5}).map((_, index) => (
+                }}
+              >
+                {Array.from({ length: 5 }).map((_, index) => (
                   <TouchableOpacity
                     key={index}
-                    onPress={() => setRating(index + 1)}>
+                    onPress={() => setRating(index + 1)}
+                  >
                     <AntDesign
                       name={rating > index ? 'star' : 'staro'}
                       size={25}
@@ -606,14 +637,15 @@ export default function VendorProfile() {
                     />
                   </TouchableOpacity>
                 ))}
-              </View> 
+              </View>
               <Text
                 style={{
                   color: 'black',
                   fontSize: 13,
                   marginTop: 10,
                   fontFamily: 'Montserrat-SemiBold',
-                }}>
+                }}
+              >
                 Write your review
               </Text>
               <TextInput
@@ -648,7 +680,8 @@ export default function VendorProfile() {
                 marginHorizontal: 50,
               }}
               disabled={isReviewAdded}
-              onPress={isReviewAdded ? null : writeReview}>
+              onPress={isReviewAdded ? null : writeReview}
+            >
               {isReviewAdded ? (
                 <ActivityIndicator color="white" size={'small'} /> // Show loader
               ) : (
@@ -658,7 +691,8 @@ export default function VendorProfile() {
                     fontSize: 15,
                     fontFamily: 'Montserrat-SemiBold',
                     textAlign: 'center',
-                  }}>
+                  }}
+                >
                   Submit
                 </Text>
               )}
@@ -672,14 +706,16 @@ export default function VendorProfile() {
                 marginVertical: 10,
                 marginHorizontal: 50,
               }}
-              onPress={closeModal}>
+              onPress={closeModal}
+            >
               <Text
                 style={{
                   color: 'black',
                   fontSize: 15,
                   fontFamily: 'Montserrat-SemiBold',
                   textAlign: 'center',
-                }}>
+                }}
+              >
                 Cancel
               </Text>
             </Pressable>

@@ -10,7 +10,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { useUserContext } from '../../utilities/UserContext';
 import moment from 'moment';
@@ -18,26 +18,24 @@ import moment from 'moment';
 import { useGenerateInvoice } from '../../utilities/useGenerateInvoice';
 import axios from 'axios';
 import { apiUrl } from '../../api-services/api-constants';
-// import ViewShot from 'react-native-view-shot';
 import Feather from 'react-native-vector-icons/Feather';
 import THEMECOLOR from '../../utilities/color';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import { formatAmount } from '../../utilities/formatAmount';
 
 const InvoiceFormat = () => {
   const route = useRoute();
-  const captureInvoice = useRef(null);
   const navigation = useNavigation();
-  const bookingInfo = route.params.bookingInfo || null;
+  const bookingInfo = route.params?.bookingInfo || null;
   const { userDataFromContext } = useUserContext();
   const [profileData, setProfileData] = useState({});
   const [payoutData, setPayoutData] = useState({});
-  const bookingId = bookingInfo._id.slice(-4);
-  const userId = userDataFromContext?._id.slice(-4);
+  const bookingId = bookingInfo?._id?.slice(-4) || '';
+  const userId = userDataFromContext?._id?.slice(-4) || '';
   const invoiceNumber = String(userId + bookingId);
-  const order = bookingInfo.product_data;
-  const serviceOrders = bookingInfo.service_data;
-  const technicianData = bookingInfo.tech_data;
-  // console.log('bookingInfo', bookingInfo);
+  const order = bookingInfo?.product_data || [];
+  const serviceOrders = bookingInfo?.service_data || [];
+  const technicianData = bookingInfo?.tech_data || [];
 
   const fetchData = async () => {
     try {
@@ -128,17 +126,17 @@ const InvoiceFormat = () => {
     {
       id: 1,
       title: 'Total',
-      value: `₹${bookingInfo.base_amount.toFixed(2)}`,
+      value: `₹${formatAmount(bookingInfo.base_amount, 2)}`,
     },
     {
       id: 2,
       title: 'TDS Charges 2%',
-      value: `₹${bookingInfo.tds_deduction.toFixed(2)}`,
+      value: `₹${formatAmount(bookingInfo.tds_deduction, 2)}`,
     },
     {
       id: 3,
       title: 'Amount After TDS Deduction',
-      value: `₹${bookingInfo.amount_after_deduction.toFixed(2)}`,
+      value: `₹${formatAmount(bookingInfo.amount_after_deduction, 2)}`,
     },
     // {
     //   id: 4,
@@ -148,18 +146,18 @@ const InvoiceFormat = () => {
     {
       id: 4,
       title: 'CGST (9%)',
-      value: `₹${(bookingInfo?.gst_applied_value / 2).toFixed(2)}`,
+      value: `₹${formatAmount(bookingInfo?.gst_applied_value / 2, 2)}`,
     },
     {
       id: 5,
       title: 'SGST (9%)',
-      value: `₹${(bookingInfo?.gst_applied_value / 2).toFixed(2)}`,
+      value: `₹${formatAmount(bookingInfo?.gst_applied_value / 2, 2)}`,
     },
 
     {
       id: 6,
       title: 'Grand Total',
-      value: `₹${bookingInfo.paid_amount.toFixed(2)}`,
+      value: `₹${formatAmount(bookingInfo.paid_amount, 2)}`,
     },
   ];
 
@@ -340,28 +338,48 @@ const InvoiceFormat = () => {
     }, 50);
   };
 
-  {
-    isLoading && (
-      <View style={{
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: 0,
-        zIndex: 999,
-        backgroundColor: 'rgba(0,0,0,0.2)',
-        alignItems: 'center',
-        justifyContent: 'center'
-      }}>
-        <ActivityIndicator size="small" color={THEMECOLOR.mainColor} />
+  if (!bookingInfo) {
+    return (
+      <View
+        style={{
+          flex: 1,
+          alignItems: 'center',
+          justifyContent: 'center',
+          backgroundColor: 'white',
+        }}
+      >
+        <Text
+          style={{
+            fontFamily: 'Montserrat-Medium',
+            fontSize: 14,
+            color: 'black',
+          }}
+        >
+          Invoice details unavailable.
+        </Text>
       </View>
-    )
+    );
   }
 
   return (
-
-
     <View style={{ padding: 5, backgroundColor: 'white', paddingBottom: 100 }}>
+      {isLoading && (
+        <View
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            zIndex: 999,
+            backgroundColor: 'rgba(0,0,0,0.2)',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <ActivityIndicator size="small" color={THEMECOLOR.mainColor} />
+        </View>
+      )}
       <View
         style={{
           backgroundColor: 'white',
@@ -370,28 +388,38 @@ const InvoiceFormat = () => {
           borderBottomWidth: 0,
           borderBottomColor: 'transparent',
           paddingVertical: 10,
-          paddingHorizontal: 10, marginTop: 25
-        }}>
+          paddingHorizontal: 10,
+          marginTop: 25,
+        }}
+      >
         <View
           style={{
             flexDirection: 'row',
             alignItems: 'center',
             paddingHorizontal: 10,
             paddingVertical: 5,
-          }}>
+          }}
+        >
           <TouchableOpacity
             style={{ marginRight: 25 }}
-            onPress={() => navigation.goBack()}>
+            onPress={() => navigation.goBack()}
+          >
             <Ionicons name="arrow-back" size={23} color="black" />
           </TouchableOpacity>
 
-          <Text style={{ fontFamily: "Montserrat-SemiBold", fontSize: 17, color: 'black' }}>
+          <Text
+            style={{
+              fontFamily: 'Montserrat-SemiBold',
+              fontSize: 17,
+              color: 'black',
+            }}
+          >
             Invoice Format
           </Text>
         </View>
       </View>
       <ScrollView>
-        {/* <ViewShot ref={captureInvoice} options={{ format: 'png', quality: 0.9 }}>
+        <View>
           <View style={{ borderColor: '#616161', borderWidth: 1 }}>
             <View style={{ padding: 5 }}>
               <View style={{ flexDirection: 'row' }}>
@@ -399,7 +427,7 @@ const InvoiceFormat = () => {
                   <Image
                     source={require('../../../assets/nithyaevent-round-2.jpeg')}
                     style={{
-                      width: 100, 
+                      width: 100,
                       height: 100,
                       resizeMode: 'center',
                       alignSelf: 'flex-start',
@@ -411,7 +439,8 @@ const InvoiceFormat = () => {
                       color: 'black',
                       textAlign: 'left',
                       fontFamily: 'Montserrat-SemiBold',
-                    }}>
+                    }}
+                  >
                     KADAGAM VENTURES PRIVATE LIMITED
                   </Text>
                   {address.map(ele => (
@@ -422,7 +451,8 @@ const InvoiceFormat = () => {
                         color: 'black',
                         textAlign: 'left',
                         fontFamily: 'Montserrat-Medium',
-                      }}>
+                      }}
+                    >
                       {ele.line}
                     </Text>
                   ))}
@@ -433,16 +463,18 @@ const InvoiceFormat = () => {
                       textAlign: 'left',
                       fontFamily: 'Montserrat-SemiBold',
                       marginTop: 5,
-                    }}>
+                    }}
+                  >
                     GSTIN : {payoutData.company_gst}
                   </Text>
                   <Text
                     style={{
                       fontSize: 12,
                       color: 'black',
-                      textAlign: 'left', 
+                      textAlign: 'left',
                       fontFamily: 'Montserrat-SemiBold',
-                    }}>
+                    }}
+                  >
                     SAC CODE : {payoutData.company_saccode}
                   </Text>
                   <Text
@@ -452,7 +484,8 @@ const InvoiceFormat = () => {
                       textAlign: 'left',
                       fontFamily: 'Montserrat-Bold',
                       marginTop: 10,
-                    }}>
+                    }}
+                  >
                     To
                   </Text>
                   <Text
@@ -461,7 +494,8 @@ const InvoiceFormat = () => {
                       color: 'black',
                       textAlign: 'left',
                       fontFamily: 'Montserrat-SemiBold',
-                    }}>
+                    }}
+                  >
                     {userDataFromContext?.username},
                   </Text>
                   <Text
@@ -470,7 +504,8 @@ const InvoiceFormat = () => {
                       color: 'black',
                       textAlign: 'left',
                       fontFamily: 'Montserrat-SemiBold',
-                    }}>
+                    }}
+                  >
                     +91 {bookingInfo.receiver_mobilenumber}
                   </Text>
                   <Text
@@ -479,7 +514,8 @@ const InvoiceFormat = () => {
                       color: 'black',
                       textAlign: 'left',
                       fontFamily: 'Montserrat-Medium',
-                    }}>
+                    }}
+                  >
                     {bookingInfo.event_location}
                   </Text>
                   <Text
@@ -489,7 +525,8 @@ const InvoiceFormat = () => {
                       textAlign: 'left',
                       fontFamily: 'Montserrat-Medium',
                       marginTop: 5,
-                    }}>
+                    }}
+                  >
                     GST :{' '}
                     {userDataFromContext?.company_profile?.length > 0
                       ? userDataFromContext?.company_profile[0].gst_number
@@ -502,7 +539,8 @@ const InvoiceFormat = () => {
                       textAlign: 'left',
                       fontFamily: 'Montserrat-Medium',
                       marginTop: 5,
-                    }}>
+                    }}
+                  >
                     PAN :{' '}
                     {userDataFromContext?.company_profile?.length > 0
                       ? userDataFromContext?.company_profile[0].pan_number
@@ -515,12 +553,13 @@ const InvoiceFormat = () => {
                       textAlign: 'left',
                       fontFamily: 'Montserrat-Medium',
                       marginTop: 5,
-                    }}>
+                    }}
+                  >
                     Kind Attn : {bookingInfo.receiver_name}
                   </Text>
                   {userDataFromContext?.company_profile?.length > 0 &&
                     userDataFromContext?.company_profile[0]?.company_type !==
-                    'Self/Others' && (
+                      'Self/Others' && (
                       <Text
                         style={{
                           fontSize: 10,
@@ -528,7 +567,8 @@ const InvoiceFormat = () => {
                           textAlign: 'left',
                           fontFamily: 'Montserrat-Medium',
                           marginTop: 5,
-                        }}>
+                        }}
+                      >
                         PAN Card details has been uploaded
                       </Text>
                     )}
@@ -547,7 +587,8 @@ const InvoiceFormat = () => {
                               : 'black',
                           borderBottomWidth:
                             invoiceInfo.length - 1 === index ? 0 : 1,
-                        }}>
+                        }}
+                      >
                         <Text
                           style={{
                             flex: 0.6,
@@ -556,7 +597,8 @@ const InvoiceFormat = () => {
                             textAlign: 'left',
                             padding: 3,
                             fontFamily: 'Montserrat-SemiBold',
-                          }}>
+                          }}
+                        >
                           {ele.head}
                         </Text>
                         <Text
@@ -567,7 +609,8 @@ const InvoiceFormat = () => {
                             color: 'black',
                             textAlign: 'right',
                             fontFamily: 'Montserrat-Medium',
-                          }}>
+                          }}
+                        >
                           {ele.value}
                         </Text>
                       </View>
@@ -576,7 +619,8 @@ const InvoiceFormat = () => {
                 </View>
               </View>
               <View
-                style={{ borderWidth: 1, borderColor: 'black', marginTop: 5 }}>
+                style={{ borderWidth: 1, borderColor: 'black', marginTop: 5 }}
+              >
                 <View
                   style={{
                     flexDirection: 'row',
@@ -585,7 +629,8 @@ const InvoiceFormat = () => {
                     borderBottomColor: 'black',
                     borderBottomWidth: 1,
                     padding: 3,
-                  }}>
+                  }}
+                >
                   <Text
                     style={{
                       flex: 2,
@@ -593,9 +638,10 @@ const InvoiceFormat = () => {
                       fontFamily: 'Montserrat-SemiBold',
                       color: 'black',
                       textAlign: 'left',
-                    }}>
+                    }}
+                  >
                     Product
-                  </Text> 
+                  </Text>
                   <Text
                     style={{
                       flex: 1,
@@ -603,7 +649,8 @@ const InvoiceFormat = () => {
                       color: 'black',
                       textAlign: 'left',
                       fontSize: 12,
-                    }}>
+                    }}
+                  >
                     Qty
                   </Text>
                   <Text
@@ -613,7 +660,8 @@ const InvoiceFormat = () => {
                       color: 'black',
                       textAlign: 'left',
                       fontSize: 12,
-                    }}>
+                    }}
+                  >
                     Price
                   </Text>
                   <Text
@@ -623,7 +671,8 @@ const InvoiceFormat = () => {
                       color: 'black',
                       textAlign: 'left',
                       fontSize: 12,
-                    }}>
+                    }}
+                  >
                     Days
                   </Text>
                   <Text
@@ -633,7 +682,8 @@ const InvoiceFormat = () => {
                       textAlign: 'center',
                       fontSize: 12,
                       color: 'black',
-                    }}>
+                    }}
+                  >
                     Amount
                   </Text>
                 </View>
@@ -645,14 +695,16 @@ const InvoiceFormat = () => {
                       marginTop: 1,
                       borderBottomColor: 'black',
                       borderBottomWidth: 1,
-                    }}>
+                    }}
+                  >
                     <Text
                       style={{
                         color: 'black',
                         fontSize: 11,
                         fontFamily: 'Montserrat-Medium',
                         textAlign: 'center',
-                      }}>
+                      }}
+                    >
                       Product
                     </Text>
                   </View>
@@ -663,7 +715,8 @@ const InvoiceFormat = () => {
                       style={{
                         flexDirection: 'row',
                         marginBottom: 10,
-                      }}>
+                      }}
+                    >
                       <Text
                         numberOfLines={2}
                         style={{
@@ -672,9 +725,10 @@ const InvoiceFormat = () => {
                           color: 'black',
                           fontFamily: 'Montserrat-Medium',
                           fontSize: 10,
-                        }}>
+                        }}
+                      >
                         {item.productName}
-                      </Text> 
+                      </Text>
                       <Text
                         style={{
                           flex: 0.44,
@@ -683,7 +737,8 @@ const InvoiceFormat = () => {
                           fontFamily: 'Montserrat-Medium',
                           marginLeft: 5,
                           fontSize: 10,
-                        }}>
+                        }}
+                      >
                         {' '}
                         {item.quantity}{' '}
                       </Text>
@@ -694,8 +749,9 @@ const InvoiceFormat = () => {
                           fontFamily: 'Montserrat-Medium',
                           textAlign: 'left',
                           fontSize: 10,
-                        }}>
-                        ₹{item.totalPrice}
+                        }}
+                      >
+                        ₹{formatAmount(item.totalPrice)}
                       </Text>
                       <Text
                         style={{
@@ -704,7 +760,8 @@ const InvoiceFormat = () => {
                           fontFamily: 'Montserrat-Medium',
                           textAlign: 'center',
                           fontSize: 10,
-                        }}>
+                        }}
+                      >
                         {bookingInfo.number_of_days}
                       </Text>
                       <Text
@@ -714,8 +771,12 @@ const InvoiceFormat = () => {
                           color: 'black',
                           fontFamily: 'Montserrat-Medium',
                           fontSize: 10,
-                        }}>
-                        ₹{item.totalPrice * bookingInfo.number_of_days}
+                        }}
+                      >
+                        ₹
+                        {formatAmount(
+                          item.totalPrice * bookingInfo.number_of_days,
+                        )}
                       </Text>
                     </View>
                   </View>
@@ -729,14 +790,16 @@ const InvoiceFormat = () => {
                       borderTopWidth: 1,
                       borderBottomColor: 'black',
                       borderBottomWidth: 1,
-                    }}>
+                    }}
+                  >
                     <Text
                       style={{
                         color: 'black',
                         fontSize: 11,
                         fontFamily: 'Montserrat-Medium',
                         textAlign: 'center',
-                      }}>
+                      }}
+                    >
                       Technician
                     </Text>
                   </View>
@@ -746,8 +809,9 @@ const InvoiceFormat = () => {
                     <View
                       style={{
                         flexDirection: 'row',
-                        marginBottom: 10, 
-                      }}>
+                        marginBottom: 10,
+                      }}
+                    >
                       <Text
                         numberOfLines={2}
                         style={{
@@ -756,9 +820,10 @@ const InvoiceFormat = () => {
                           color: 'black',
                           fontFamily: 'Montserrat-Medium',
                           fontSize: 10,
-                        }}>
+                        }}
+                      >
                         {item.service_name}
-                      </Text> 
+                      </Text>
                       <Text
                         style={{
                           flex: 0.44,
@@ -767,7 +832,8 @@ const InvoiceFormat = () => {
                           fontFamily: 'Montserrat-Medium',
                           fontSize: 10,
                           marginLeft: 5,
-                        }}>
+                        }}
+                      >
                         {' '}
                         {item.quantity}{' '}
                       </Text>
@@ -778,8 +844,9 @@ const InvoiceFormat = () => {
                           fontFamily: 'Montserrat-Medium',
                           textAlign: 'left',
                           fontSize: 10,
-                        }}>
-                        ₹{item.price}
+                        }}
+                      >
+                        ₹{formatAmount(item.price)}
                       </Text>
                       <Text
                         style={{
@@ -788,7 +855,8 @@ const InvoiceFormat = () => {
                           fontFamily: 'Montserrat-Medium',
                           textAlign: 'center',
                           fontSize: 10,
-                        }}>
+                        }}
+                      >
                         {bookingInfo.number_of_days}
                       </Text>
                       <Text
@@ -798,8 +866,9 @@ const InvoiceFormat = () => {
                           color: 'black',
                           fontFamily: 'Montserrat-Medium',
                           fontSize: 10,
-                        }}>
-                        ₹{item.price * bookingInfo.number_of_days}
+                        }}
+                      >
+                        ₹{formatAmount(item.price * bookingInfo.number_of_days)}
                       </Text>
                     </View>
                   </View>
@@ -813,14 +882,16 @@ const InvoiceFormat = () => {
                       borderTopWidth: 1,
                       borderBottomColor: 'black',
                       borderBottomWidth: 1,
-                    }}>
+                    }}
+                  >
                     <Text
                       style={{
                         color: 'black',
                         fontSize: 11,
                         fontFamily: 'Montserrat-Medium',
                         textAlign: 'center',
-                      }}>
+                      }}
+                    >
                       Service
                     </Text>
                   </View>
@@ -830,8 +901,9 @@ const InvoiceFormat = () => {
                     <View
                       style={{
                         flexDirection: 'row',
-                        marginBottom: 10, 
-                      }}>
+                        marginBottom: 10,
+                      }}
+                    >
                       <Text
                         numberOfLines={2}
                         style={{
@@ -840,9 +912,10 @@ const InvoiceFormat = () => {
                           color: 'black',
                           fontFamily: 'Montserrat-Medium',
                           fontSize: 10,
-                        }}>
+                        }}
+                      >
                         {item.productName}
-                      </Text> 
+                      </Text>
                       <Text
                         style={{
                           flex: 0.44,
@@ -851,7 +924,8 @@ const InvoiceFormat = () => {
                           fontFamily: 'Montserrat-Medium',
                           fontSize: 10,
                           marginLeft: 5,
-                        }}>
+                        }}
+                      >
                         {item.quantity}
                       </Text>
                       <Text
@@ -861,8 +935,9 @@ const InvoiceFormat = () => {
                           fontFamily: 'Montserrat-Medium',
                           textAlign: 'left',
                           fontSize: 10,
-                        }}>
-                        ₹{item.productPrice}
+                        }}
+                      >
+                        ₹{formatAmount(item.productPrice)}
                       </Text>
                       <Text
                         style={{
@@ -871,7 +946,8 @@ const InvoiceFormat = () => {
                           fontFamily: 'Montserrat-Medium',
                           textAlign: 'center',
                           fontSize: 10,
-                        }}>
+                        }}
+                      >
                         {bookingInfo.number_of_days}
                       </Text>
                       <Text
@@ -881,8 +957,12 @@ const InvoiceFormat = () => {
                           color: 'black',
                           fontFamily: 'Montserrat-Medium',
                           fontSize: 10,
-                        }}>
-                        ₹{item.totalPrice * bookingInfo.number_of_days}
+                        }}
+                      >
+                        ₹
+                        {formatAmount(
+                          item.totalPrice * bookingInfo.number_of_days,
+                        )}
                       </Text>
                     </View>
                   </View>
@@ -894,18 +974,21 @@ const InvoiceFormat = () => {
                   borderRightWidth: 1,
                   borderBottomWidth: 1,
                   padding: 3,
-                }}>
+                }}
+              >
                 {billingDetails.map(ele => (
                   <View
                     key={ele.id}
-                    style={{ flexDirection: 'row', marginVertical: 2 }}>
+                    style={{ flexDirection: 'row', marginVertical: 2 }}
+                  >
                     <View style={{ flex: 0.5 }}>
                       <Text
                         style={{
                           color: 'black',
                           fontSize: 12,
                           fontFamily: 'Montserrat-Medium',
-                        }}>
+                        }}
+                      >
                         {ele.title}
                       </Text>
                     </View>
@@ -916,7 +999,8 @@ const InvoiceFormat = () => {
                           fontSize: 12,
                           textAlign: 'right',
                           fontFamily: 'Montserrat-Medium',
-                        }}>
+                        }}
+                      >
                         {ele.value}
                       </Text>
                     </View>
@@ -929,7 +1013,8 @@ const InvoiceFormat = () => {
                   fontFamily: 'Montserrat-Bold',
                   fontSize: 13,
                   marginTop: 10,
-                }}>
+                }}
+              >
                 Terms & Conditions
               </Text>
               {termsConditions.map((TC, index) => (
@@ -940,7 +1025,8 @@ const InvoiceFormat = () => {
                       fontFamily: 'Montserrat-SemiBold',
                       fontSize: 12,
                       padding: 2,
-                    }}>
+                    }}
+                  >
                     {index + 1}. {TC.title}
                   </Text>
                   <Text
@@ -949,13 +1035,12 @@ const InvoiceFormat = () => {
                       fontFamily: 'Montserrat-Medium',
                       fontSize: 12,
                       padding: 2,
-                    }}>
+                    }}
+                  >
                     {TC.paragraph}
                   </Text>
                 </View>
               ))}
-
-
             </View>
           </View>
           <View style={{ marginTop: 30 }}>
@@ -965,12 +1050,13 @@ const InvoiceFormat = () => {
                 fontFamily: 'Montserrat-SemiBold',
                 fontSize: 11,
                 textAlign: 'center',
-              }}>
+              }}
+            >
               *This is a system-generated invoice and does not require a
               signature.
             </Text>
           </View>
-        </ViewShot> */}
+        </View>
         <View style={{ marginVertical: 20 }}>
           {/* <TouchableOpacity onPress={() => navigation.goBack()}>
             <Text
@@ -982,20 +1068,23 @@ const InvoiceFormat = () => {
               <Feather color="black" size={20} name="arrow-left" /> Back
             </Text>
           </TouchableOpacity> */}
-          <TouchableOpacity style={{ marginTop: 20 }} onPress={handleGeneratePdf}>
+          <TouchableOpacity
+            style={{ marginTop: 20 }}
+            onPress={handleGeneratePdf}
+          >
             <Text
               style={{
                 fontFamily: 'Montserrat-Bold',
                 fontSize: 18,
                 color: 'black',
-              }}>
+              }}
+            >
               <Feather color="black" size={20} name="share-2" /> Share
             </Text>
           </TouchableOpacity>
         </View>
       </ScrollView>
     </View>
-
   );
 };
 

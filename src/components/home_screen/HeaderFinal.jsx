@@ -1,12 +1,74 @@
-import { View, Text, Pressable, TouchableOpacity } from 'react-native';
-import React from 'react';
+import {
+  View,
+  Text,
+  Pressable,
+  TouchableOpacity,
+  Animated,
+  Easing,
+} from 'react-native';
+import React, { useEffect, useRef } from 'react';
 import Feather from 'react-native-vector-icons/Feather';
 import Octicons from 'react-native-vector-icons/Octicons';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { useNavigation } from '@react-navigation/native';
 
-export default function HeaderFinal({ locationData }) {
+const SEARCH_WORDS = ['vendors', 'services', 'products'];
+const WORD_HEIGHT = 18;
 
+function AnimatedSearchPlaceholder() {
+  const translateY = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    let step = 0;
+    const tick = () => {
+      step += 1;
+      Animated.timing(translateY, {
+        toValue: -step * WORD_HEIGHT,
+        duration: 500,
+        easing: Easing.inOut(Easing.ease),
+        useNativeDriver: true,
+      }).start(() => {
+        if (step === SEARCH_WORDS.length) {
+          translateY.setValue(0);
+          step = 0;
+        }
+      });
+    };
+    const id = setInterval(tick, 2000);
+    return () => clearInterval(id);
+  }, [translateY]);
+
+  const textStyle = {
+    color: '#737373',
+    fontSize: 13,
+    fontFamily: 'Montserrat-Medium',
+    height: WORD_HEIGHT,
+    lineHeight: WORD_HEIGHT,
+  };
+
+  return (
+    <View
+      style={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        marginTop: 8,
+      }}
+    >
+      <Text style={textStyle}>Search for </Text>
+      <View style={{ height: WORD_HEIGHT, overflow: 'hidden' }}>
+        <Animated.View style={{ transform: [{ translateY }] }}>
+          {[...SEARCH_WORDS, SEARCH_WORDS[0]].map((word, i) => (
+            <Text key={`${word}-${i}`} style={textStyle}>
+              {word}
+            </Text>
+          ))}
+        </Animated.View>
+      </View>
+    </View>
+  );
+}
+
+export default function HeaderFinal({ locationData }) {
   const navigation = useNavigation();
   return (
     <View style={{ backgroundColor: '#740781', paddingTop: 25 }}>
@@ -14,7 +76,8 @@ export default function HeaderFinal({ locationData }) {
         style={{
           flexDirection: 'row',
           alignItems: 'center',
-        }}>
+        }}
+      >
         <View style={{ flex: 0.9 }}>
           <Pressable
             style={{
@@ -24,7 +87,8 @@ export default function HeaderFinal({ locationData }) {
               paddingLeft: 10,
               paddingRight: 10,
             }}
-            onPress={() => navigation.navigate('Search')}>
+            onPress={() => navigation.navigate('Search')}
+          >
             <Feather
               name="search"
               size={17}
@@ -49,16 +113,9 @@ export default function HeaderFinal({ locationData }) {
                 paddingRight: 60,
                 marginBottom: 10,
               }}
-              editable={false}>
-              <Text
-                style={{
-                  color: '#737373',
-                  fontSize: 13,
-                  fontFamily: 'Montserrat-Medium',
-                  marginTop: 8,
-                }}>
-                Search Products...
-              </Text>
+              editable={false}
+            >
+              <AnimatedSearchPlaceholder />
             </View>
             <View
               style={{
@@ -69,8 +126,11 @@ export default function HeaderFinal({ locationData }) {
                 top: -1,
                 alignItems: 'center',
                 justifyContent: 'flex-end',
-              }}>
-              <Text style={{ color: '#e0e0e0', letterSpacing: 1, fontSize: 20 }}>
+              }}
+            >
+              <Text
+                style={{ color: '#e0e0e0', letterSpacing: 1, fontSize: 20 }}
+              >
                 {' '}
                 |{' '}
               </Text>
@@ -81,7 +141,8 @@ export default function HeaderFinal({ locationData }) {
               <TouchableOpacity
                 onPress={() => {
                   navigation.navigate('Calender');
-                }}>
+                }}
+              >
                 <AntDesign name="calendar" size={20} color="black" />
               </TouchableOpacity>
             </View>
@@ -131,7 +192,8 @@ export default function HeaderFinal({ locationData }) {
           paddingHorizontal: 15,
           flexDirection: 'row',
           paddingRight: 30,
-        }}>
+        }}
+      >
         <Octicons
           name="location"
           style={{ marginTop: 9 }}
@@ -147,7 +209,8 @@ export default function HeaderFinal({ locationData }) {
             marginLeft: 10,
             // width: 250,
             fontFamily: 'Montserrat-SemiBold',
-          }}>
+          }}
+        >
           {locationData}
         </Text>
       </TouchableOpacity>

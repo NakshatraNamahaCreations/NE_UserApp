@@ -10,6 +10,7 @@ import {
   Pressable,
 } from 'react-native';
 import StarRating from '../Ratings/StarRating';
+import { formatAmount } from '../../utilities/formatAmount';
 
 const { width } = Dimensions.get('window');
 const itemWidth = width / 3 - 10;
@@ -48,7 +49,7 @@ function DisplayAllProduct({ allRentalProducts }) {
             </Text>
             <View style={styles.row}>
               <Text style={styles.productPrice}>
-                ₹{item.product_price}{' '}
+                ₹{formatAmount(item.product_price)}
                 <Text
                   style={{
                     fontSize: 9,
@@ -56,7 +57,7 @@ function DisplayAllProduct({ allRentalProducts }) {
                     marginVertical: 3,
                     fontFamily: 'Montserrat-Bold',
                   }}>
-                  Per Day
+                  /day
                 </Text>
               </Text>
               <Text
@@ -67,7 +68,7 @@ function DisplayAllProduct({ allRentalProducts }) {
                   fontFamily: 'Montserrat-Medium',
                   textDecorationLine: 'line-through',
                 }}>
-                ₹{item.mrp_rate}
+                ₹{formatAmount(item.mrp_rate)}
               </Text>
               <View style={styles.ratingContainer}>
                 <StarRating rating={parseFloat(averageRating)} />

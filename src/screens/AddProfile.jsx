@@ -5,6 +5,8 @@ import {
   BackHandler,
   Dimensions,
   Easing,
+  KeyboardAvoidingView,
+  Platform,
   ScrollView,
   StatusBar,
   StyleSheet,
@@ -251,6 +253,16 @@ const AddProfile = () => {
         'Proprietorship',
         'Partnership & LLP',
       ].includes(selectedCategory) &&
+      gstNumber.endsWith('0')
+    ) {
+      errorMessage = 'GST Number cannot end with 0.';
+    } else if (
+      [
+        'Private Limited',
+        'Limited',
+        'Proprietorship',
+        'Partnership & LLP',
+      ].includes(selectedCategory) &&
       !panNumber
     ) {
       errorMessage = 'PAN Number is required.';
@@ -365,7 +377,15 @@ const AddProfile = () => {
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar translucent barStyle="dark-content" />
-      <ScrollView>
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
+      >
+      <ScrollView
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={{ paddingBottom: 80 }}
+      >
         <View style={styles.animatedView}>
           <Text style={styles.title}>Company Details</Text>
           <Text
@@ -494,8 +514,11 @@ const AddProfile = () => {
               autoCapitalize="characters"
               autoCorrect={false}
               onChangeText={gst => {
-                const characters =
+                let characters =
                   removeSpaceAndSpecialCharacters(gst).toUpperCase();
+                if (characters.length === 15 && characters.endsWith('0')) {
+                  characters = characters.slice(0, 14);
+                }
                 setGSTNumber(characters);
                 if (!characters) {
                   setGstError('');
@@ -727,6 +750,7 @@ const AddProfile = () => {
           </TouchableOpacity>
         </View>
       </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 };

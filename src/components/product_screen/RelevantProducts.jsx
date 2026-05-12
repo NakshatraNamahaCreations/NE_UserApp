@@ -12,6 +12,7 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import {useDispatch, useSelector} from 'react-redux';
 import {incrementQuantity} from '../../state-management/cartSlice';
 import THEMECOLOR from '../../utilities/color';
+import {formatAmount} from '../../utilities/formatAmount';
 import {useNavigation} from '@react-navigation/native';
 
 const RelevantProducts = ({
@@ -74,7 +75,7 @@ const RelevantProducts = ({
                     marginVertical: 3,
                     fontFamily: 'Montserrat-Bold',
                   }}>
-                  ₹ {items.product_price}/Day
+                  ₹{formatAmount(items.product_price)}/day
                 </Text>
                 <Text
                   style={{
@@ -84,7 +85,7 @@ const RelevantProducts = ({
                     textDecorationLine: 'line-through',
                     marginBottom: 5,
                   }}>
-                  ₹ {items.mrp_rate}
+                  ₹{formatAmount(items.mrp_rate)}
                 </Text>
                 {productInCart ? (
                   productInCart.quantity > 0 ? (

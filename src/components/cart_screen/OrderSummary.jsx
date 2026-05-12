@@ -33,6 +33,7 @@ import phonePePaymentSDK from 'react-native-phonepe-pg';
 // import { encode as b64encode } from 'base-64';
 // import sha256 from 'crypto-js/sha256';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { formatAmount } from '../../utilities/formatAmount';
 
 export default function OrderSummary() {
   useBackHandler();
@@ -437,7 +438,7 @@ export default function OrderSummary() {
                         fontFamily: 'Montserrat-SemiBold',
                       }}
                     >
-                      ₹{item.totalPrice}
+                      ₹{formatAmount(item.totalPrice)}
                     </Text>
                   </View>
                 </View>
@@ -490,7 +491,7 @@ export default function OrderSummary() {
                             fontFamily: 'Montserrat-Medium',
                           }}
                         >
-                          {addon.service_name} - ₹{addon.price}
+                          {addon.service_name} - ₹{formatAmount(addon.price)}
                         </Text>
                       ))}
                   </View>
@@ -515,7 +516,7 @@ export default function OrderSummary() {
                         fontFamily: 'Montserrat-SemiBold',
                       }}
                     >
-                      ₹{item.totalPrice}
+                      ₹{formatAmount(item.totalPrice)}
                     </Text>
                   </View>
                 </View>
@@ -578,7 +579,7 @@ export default function OrderSummary() {
                         fontFamily: 'Montserrat-SemiBold',
                       }}
                     >
-                      ₹{item.totalPrice}
+                      ₹{formatAmount(item.totalPrice)}
                     </Text>
                   </View>
                 </View>
@@ -623,7 +624,7 @@ export default function OrderSummary() {
                     // size={13}
                     color="#3c4145"
                   />
-                  {imagedata.cartTotal?.toFixed(2)}
+                  {formatAmount(imagedata.cartTotal, 2)}
                 </Text>
               </View>
             </View>
@@ -694,7 +695,7 @@ export default function OrderSummary() {
                     // size={13}
                     color="#3c4145"
                   />
-                  {imagedata?.total.toFixed(2)}
+                  {formatAmount(imagedata?.total, 2)}
                 </Text>
               </View>
             </View>
@@ -730,7 +731,7 @@ export default function OrderSummary() {
                       // size={13}
                       color="#3c4145"
                     />
-                    {imagedata?.tdsDeduction.toFixed(2)}
+                    {formatAmount(imagedata?.tdsDeduction, 2)}
                   </Text>
                 </View>
               </View>
@@ -766,7 +767,7 @@ export default function OrderSummary() {
                       // size={13}
                       color="#3c4145"
                     />
-                    {imagedata?.amountAfterTDSDeduction.toFixed(2)}
+                    {formatAmount(imagedata?.amountAfterTDSDeduction, 2)}
                   </Text>
                 </View>
               </View>
@@ -805,7 +806,7 @@ export default function OrderSummary() {
                     // size={13}
                     color="#3c4145"
                   />
-                  {imagedata?.gst.toFixed(2)}
+                  {formatAmount(imagedata?.gst, 2)}
                 </Text>
               </View> */}
 
@@ -838,7 +839,7 @@ export default function OrderSummary() {
                     // size={13}
                     color="#3c4145"
                   />
-                  {calculateTax?.toFixed(2)}
+                  {formatAmount(calculateTax, 2)}
                 </Text>
               </View>
             </View>
@@ -871,7 +872,7 @@ export default function OrderSummary() {
                     // size={13}
                     color="#3c4145"
                   />
-                  {calculateTax?.toFixed(2)}
+                  {formatAmount(calculateTax, 2)}
                 </Text>
               </View>
             </View>
@@ -923,7 +924,7 @@ export default function OrderSummary() {
                     // size={13}
                     color="#3c4145"
                   />
-                  {imagedata?.grandTotal?.toFixed(2)}
+                  {formatAmount(imagedata?.grandTotal, 2)}
                   {/* {total}.00 */}
                 </Text>
               </View>
@@ -1296,7 +1297,7 @@ export default function OrderSummary() {
               // letterSpacing: 1,
             }}
           >
-            Proceed to Pay ₹{imagedata?.grandTotal?.toFixed(2)}
+            Proceed to Pay ₹{formatAmount(imagedata?.grandTotal, 2)}
           </Text>
         </TouchableOpacity>
         <View

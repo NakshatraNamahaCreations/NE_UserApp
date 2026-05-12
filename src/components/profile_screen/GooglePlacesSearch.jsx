@@ -1,5 +1,3 @@
-
-
 import React, { useEffect, useRef, useState } from 'react';
 import {
   View,
@@ -10,9 +8,12 @@ import {
   TextInput,
   Dimensions,
   StatusBar,
+  Platform,
+  PermissionsAndroid,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import Geocoder from 'react-native-geocoding';
+import Geolocation from '@react-native-community/geolocation';
 import MapView, { Marker } from 'react-native-maps';
 import { useLocationContext } from '../../utilities/UserLocation';
 import THEMECOLOR from '../../utilities/color';
@@ -48,6 +49,26 @@ const fetchJsonWithRetry = async (url, retries = 2, timeoutMs = 8000) => {
 };
 
 const deviceWidth = Dimensions.get('window').width;
+
+const requestLocationPermission = async () => {
+  if (Platform.OS !== 'android') return true;
+  try {
+    const granted = await PermissionsAndroid.request(
+      PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
+      {
+        title: 'Location Permission',
+        message:
+          'We need access to your location to find your current address.',
+        buttonPositive: 'OK',
+        buttonNegative: 'Cancel',
+      },
+    );
+    return granted === PermissionsAndroid.RESULTS.GRANTED;
+  } catch (e) {
+    return false;
+  }
+};
+
 function ManualLocationEntry() {
   const navigation = useNavigation();
   const { setLocationData, locationData } = useLocationContext();
@@ -69,6 +90,7 @@ function ManualLocationEntry() {
   const lastQueryRef = useRef('');
 
   console.log('dateSelection in googlePlaceSearch', dateSelection);
+  console.log('locationData in maualloacaion endtry', locationData);
 
   useEffect(() => {
     Geocoder.init(GOOGLE_API_KEY);
@@ -140,6 +162,43 @@ function ManualLocationEntry() {
     }
   };
 
+  const handleUseCurrentLocation = async () => {
+    const ok = await requestLocationPermission();
+    if (!ok) {
+      setSearchError('Location permission denied.');
+      return;
+    }
+    setIsSearching(true);
+    setSearchError('');
+    Geolocation.getCurrentPosition(
+      async pos => {
+        const { latitude, longitude } = pos.coords;
+        try {
+          const res = await Geocoder.from(latitude, longitude);
+          const address =
+            res.results?.[0]?.formatted_address || 'Current location';
+          setMarkerPosition({ latitude, longitude });
+          setRegion(prev => ({ ...prev, latitude, longitude }));
+          setSelectedAddress(address);
+          setQuery(address);
+          setPlaces([]);
+          lastQueryRef.current = address;
+        } catch (err) {
+          console.log('Reverse geocode error:', err);
+          setSearchError('Could not resolve your address.');
+        } finally {
+          setIsSearching(false);
+        }
+      },
+      err => {
+        console.log('Geolocation error:', err);
+        setIsSearching(false);
+        setSearchError(err.message || 'Could not get your location.');
+      },
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 },
+    );
+  };
+
   const handleSubmit = () => {
     setIsLoading(true);
     setLocationData({
@@ -160,14 +219,14 @@ function ManualLocationEntry() {
 
   return (
     <SafeAreaView style={styles.container}>
-
       <StatusBar translucent barStyle="dark-content" />
       <View style={styles.searchContainer}>
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           {locationData !== null && (
             <TouchableOpacity
               onPress={() => navigation.goBack()}
-              style={{ marginRight: 10 }}>
+              style={{ marginRight: 10 }}
+            >
               <Ionicons name="arrow-back" color="black" size={20} />
             </TouchableOpacity>
           )}
@@ -182,28 +241,54 @@ function ManualLocationEntry() {
             }}
           />
         </View>
+        {/* <TouchableOpacity
+          onPress={handleUseCurrentLocation}
+          style={styles.currentLocationButton}
+          disabled={isSearching}
+        >
+          <Ionicons
+            name="locate"
+            size={18}
+            color={THEMECOLOR.mainColor}
+            style={{ marginRight: 8 }}
+          />
+          <Text style={styles.currentLocationText}>Use my current location</Text>
+        </TouchableOpacity>
         {isSearching && (
-          <View style={{ padding: 8, flexDirection: 'row', alignItems: 'center' }}>
+          <View
+            style={{ padding: 8, flexDirection: 'row', alignItems: 'center' }}
+          >
             <ActivityIndicator size="small" color={THEMECOLOR.mainColor} />
-            <Text style={{ marginLeft: 8, color: '#646464', fontFamily: 'Montserrat-Medium' }}>
+            <Text
+              style={{
+                marginLeft: 8,
+                color: '#646464',
+                fontFamily: 'Montserrat-Medium',
+              }}
+            >
               Searching...
             </Text>
           </View>
         )}
         {!!searchError && (
           <TouchableOpacity onPress={() => runPlacesFetch(query)}>
-            <Text style={{ padding: 8, color: '#f44336', fontFamily: 'Montserrat-Medium' }}>
+            <Text
+              style={{
+                padding: 8,
+                color: '#f44336',
+                fontFamily: 'Montserrat-Medium',
+              }}
+            >
               {searchError} Tap to retry.
             </Text>
           </TouchableOpacity>
-        )}
+        )} */}
         {places.map(place => (
           <Text
             key={place.place_id}
             style={styles.placeItem}
-            onPress={() =>
-              handlePlaceSelect(place.place_id, place.description)
-            }>
+            onPress={() => handlePlaceSelect(place.place_id, place.description)}
+          >
             {place.description}
           </Text>
         ))}
@@ -224,7 +309,8 @@ function ManualLocationEntry() {
               styles.submitButton,
               isLoading && { backgroundColor: 'gray' },
             ]}
-            disabled={isLoading}>
+            disabled={isLoading}
+          >
             {isLoading ? (
               <ActivityIndicator color="white" />
             ) : (
@@ -265,6 +351,18 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: '#ccc',
     backgroundColor: '#f9f9f9',
+    fontFamily: 'Montserrat-Medium',
+  },
+  currentLocationButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 10,
+    paddingVertical: 8,
+    paddingHorizontal: 4,
+  },
+  currentLocationText: {
+    color: THEMECOLOR.mainColor,
+    fontSize: 14,
     fontFamily: 'Montserrat-Medium',
   },
   map: {

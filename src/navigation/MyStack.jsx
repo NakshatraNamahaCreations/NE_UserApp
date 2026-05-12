@@ -394,7 +394,7 @@ function MyStack() {
         name="ServiceList"
         component={ServiceList}
         options={{
-          headerShown: true,
+          headerShown: false,
           title: 'Services',
           headerTitleStyle: {
             fontFamily: 'Montserrat-SemiBold',

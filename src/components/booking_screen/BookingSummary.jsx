@@ -31,6 +31,7 @@ import axios from 'axios';
 import { useUserContext } from '../../utilities/UserContext';
 import useBackHandler from '../../utilities/useBackHandler';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { formatAmount } from '../../utilities/formatAmount';
 
 export default function BookingSummary() {
   useBackHandler();
@@ -117,13 +118,13 @@ export default function BookingSummary() {
     }
   };
 
-
   const handlingEventStatus = () => {
     const eventStart = moment(
       `${orderData.event_start_date} ${orderData.event_start_time}`,
       'DD-MM-YYYY hh:mm A',
     );
-    const eventEnd = moment(`${orderData.event_end_date} ${orderData.event_end_time}`,
+    const eventEnd = moment(
+      `${orderData.event_end_date} ${orderData.event_end_time}`,
       'DD-MM-YYYY hh:mm A',
     );
     const nowMoment = moment();
@@ -141,7 +142,8 @@ export default function BookingSummary() {
             fontSize: 14,
             fontFamily: 'Montserrat-Medium',
             textAlign: 'center',
-          }}>
+          }}
+        >
           Event Cancelled
         </Text>
       );
@@ -156,7 +158,8 @@ export default function BookingSummary() {
             fontSize: 14,
             fontFamily: 'Montserrat-Medium',
             textAlign: 'center',
-          }}>
+          }}
+        >
           Event Rescheduled
         </Text>
       );
@@ -171,7 +174,8 @@ export default function BookingSummary() {
             color: '#0a580d',
             fontFamily: 'Montserrat-Medium',
             textAlign: 'center',
-          }}>
+          }}
+        >
           <FontAwesome name="flag" size={20} color="#0a580d" /> Event Completed
         </Text>
       );
@@ -186,7 +190,8 @@ export default function BookingSummary() {
             color: '#b58800',
             fontFamily: 'Montserrat-Medium',
             textAlign: 'center',
-          }}>
+          }}
+        >
           <FontAwesome name="flag" size={20} color="#b58800" /> Event Ongoing
         </Text>
       );
@@ -202,7 +207,8 @@ export default function BookingSummary() {
             color: '#b58800',
             fontFamily: 'Montserrat-Medium',
             textAlign: 'center',
-          }}>
+          }}
+        >
           <FontAwesome name="flag" size={20} color="#b58800" /> Event Started
         </Text>
       );
@@ -221,8 +227,10 @@ export default function BookingSummary() {
               fontSize: 14,
               fontFamily: 'Montserrat-Medium',
               textAlign: 'center',
-            }}>
-            <MaterialCommunityIcons name="close" size={20} color="#ad2b2b" /> Cancel Event
+            }}
+          >
+            <MaterialCommunityIcons name="close" size={20} color="#ad2b2b" />{' '}
+            Cancel Event
           </Text>
         </TouchableOpacity>
       );
@@ -241,7 +249,8 @@ export default function BookingSummary() {
               fontSize: 14,
               fontFamily: 'Montserrat-Medium',
               textAlign: 'center',
-            }}>
+            }}
+          >
             <AntDesign name="retweet" size={20} color="#ad2b2b" /> Reschedule
             Event
           </Text>
@@ -252,17 +261,16 @@ export default function BookingSummary() {
     // Default: Allow Order placed if future event
     if (nowMoment.isBefore(eventStart)) {
       return (
-
         <Text
           style={{
             color: '#ad2b2b',
             fontSize: 14,
             fontFamily: 'Montserrat-Medium',
             textAlign: 'center',
-          }}>
+          }}
+        >
           Order Placed
         </Text>
-
       );
     }
 
@@ -324,17 +332,20 @@ export default function BookingSummary() {
                 borderBottomColor: 'transparent',
                 paddingVertical: 10,
                 paddingHorizontal: 10,
-              }}>
+              }}
+            >
               <View
                 style={{
                   flexDirection: 'row',
                   alignItems: 'center',
                   paddingHorizontal: 10,
                   paddingVertical: 5,
-                }}>
+                }}
+              >
                 <TouchableOpacity
                   style={{ marginRight: 25 }}
-                  onPress={() => navigation.goBack()}>
+                  onPress={() => navigation.goBack()}
+                >
                   <Ionicons name="arrow-back" size={23} color="black" />
                 </TouchableOpacity>
 
@@ -343,21 +354,27 @@ export default function BookingSummary() {
                     fontFamily: 'Montserrat-SemiBold',
                     fontSize: 17,
                     color: 'black',
-                  }}>
+                  }}
+                >
                   Booking Summary
                 </Text>
               </View>
             </View>
             <View style={{ padding: 10 }}>
               <View
-                style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+                style={{
+                  flexDirection: 'row',
+                  justifyContent: 'space-between',
+                }}
+              >
                 <Text
                   style={{
                     fontSize: 12,
                     color: '#636363',
                     fontFamily: 'Montserrat-Medium',
                     marginVertical: 5,
-                  }}>
+                  }}
+                >
                   Bookings Created At:{' '}
                   {moment(orderData.ordered_date)
                     .local()
@@ -367,39 +384,44 @@ export default function BookingSummary() {
 
                 <TouchableOpacity
                   onPress={makeWhatsAppChat}
-                  style={{ marginLeft: 15 }}>
+                  style={{ marginLeft: 15 }}
+                >
                   <Ionicons name="logo-whatsapp" color="green" size={25} />
                 </TouchableOpacity>
               </View>
               <View
                 style={{
-                  borderTopWidth: .9,
+                  borderTopWidth: 0.9,
                   borderTopColor: '#cececeff',
                   borderBottomColor: '#cececeff',
-                  borderBottomWidth: .9,
+                  borderBottomWidth: 0.9,
                   marginTop: 10,
-                  borderStyle: "dashed"
-                }}>
+                  borderStyle: 'dashed',
+                }}
+              >
                 <View
                   style={{
                     flexDirection: 'row',
                     justifyContent: 'space-between',
                     alignItems: 'center',
-                  }}>
+                  }}
+                >
                   <Text
                     style={{
                       fontSize: 13,
                       color: 'black',
                       marginVertical: 10,
                       fontFamily: 'Montserrat-SemiBold',
-                    }}>
+                    }}
+                  >
                     OTP for this event
                   </Text>
                   <View
                     style={{
                       flexDirection: 'row',
                       justifyContent: 'center',
-                    }}>
+                    }}
+                  >
                     {orderData.otp
                       ?.toString()
                       .split('')
@@ -411,13 +433,15 @@ export default function BookingSummary() {
                             backgroundColor: '#256fe8',
                             marginHorizontal: 5,
                             borderRadius: 5,
-                          }}>
+                          }}
+                        >
                           <Text
                             style={{
                               color: 'white',
                               fontSize: 12,
                               fontFamily: 'Montserrat-Medium',
-                            }}>
+                            }}
+                          >
                             {digit}
                           </Text>
                         </View>
@@ -431,7 +455,8 @@ export default function BookingSummary() {
                     fontSize: 14,
                     color: 'black',
                     fontFamily: 'Montserrat-SemiBold',
-                  }}>
+                  }}
+                >
                   {orderData.product_data?.length +
                     orderData.service_data?.length +
                     orderData.tech_data?.length}{' '}
@@ -447,7 +472,8 @@ export default function BookingSummary() {
                       alignItems: 'center',
                       padding: 10,
                       marginBottom: 5,
-                    }}>
+                    }}
+                  >
                     <View style={{ flex: 0.2 }}>
                       <View
                         style={{
@@ -457,7 +483,8 @@ export default function BookingSummary() {
                           // borderWidth: 1,
                           // borderColor: '#e3e1e1',
                           borderRadius: 10,
-                        }}>
+                        }}
+                      >
                         <Image
                           source={{
                             uri: Array.isArray(item.imageUrl)
@@ -479,7 +506,8 @@ export default function BookingSummary() {
                           fontSize: 13,
                           color: 'black',
                           fontFamily: 'Montserrat-Medium',
-                        }}>
+                        }}
+                      >
                         {item.productName}
                       </Text>
                       <View
@@ -487,13 +515,15 @@ export default function BookingSummary() {
                           flexDirection: 'row',
                           alignItems: 'center',
                           paddingTop: 10,
-                        }}>
+                        }}
+                      >
                         <Text
                           style={{
                             fontSize: 11,
                             color: '#ea5362',
                             fontFamily: 'Montserrat-SemiBold',
-                          }}>
+                          }}
+                        >
                           Qty: {item.quantity}
                         </Text>
                         <Text
@@ -502,9 +532,10 @@ export default function BookingSummary() {
                             color: 'black',
                             fontFamily: 'Montserrat-SemiBold',
                             marginLeft: 5,
-                          }}>
+                          }}
+                        >
                           {' '}
-                          ₹{item.productPrice}
+                          ₹{formatAmount(item.productPrice)}/day
                         </Text>
                       </View>
                     </View>
@@ -513,10 +544,12 @@ export default function BookingSummary() {
                         flex: 0.2,
                         alignItems: 'flex-end',
                         flexDirection: 'row',
-                      }}>
+                      }}
+                    >
                       <TouchableOpacity
                         onPress={() => makeCall(item.sellerId)}
-                        style={{ marginLeft: 10 }}>
+                        style={{ marginLeft: 10 }}
+                      >
                         <Ionicons
                           name="call-outline"
                           color="#3f51b5"
@@ -543,7 +576,8 @@ export default function BookingSummary() {
                       alignItems: 'center',
                       padding: 10,
                       marginBottom: 5,
-                    }}>
+                    }}
+                  >
                     <View style={{ flex: 0.2 }}>
                       <View
                         style={{
@@ -551,8 +585,8 @@ export default function BookingSummary() {
                           width: 50,
                           height: 50,
                           borderRadius: 10,
-                        }}>
-
+                        }}
+                      >
                         <Image
                           source={{
                             uri: Array.isArray(item.imageUrl)
@@ -574,7 +608,8 @@ export default function BookingSummary() {
                           fontSize: 13,
                           color: 'black',
                           fontFamily: 'Montserrat-Medium',
-                        }}>
+                        }}
+                      >
                         {item.productName}
                       </Text>
                       {item.addons &&
@@ -587,8 +622,9 @@ export default function BookingSummary() {
                               color: 'black',
                               marginTop: 3,
                               fontFamily: 'Montserrat-Medium',
-                            }}>
-                            {addon.service_name} - ₹{addon.price}
+                            }}
+                          >
+                            {addon.service_name} - ₹{formatAmount(addon.price)}
                           </Text>
                         ))}
 
@@ -597,13 +633,15 @@ export default function BookingSummary() {
                           flexDirection: 'row',
                           alignItems: 'center',
                           paddingTop: 10,
-                        }}>
+                        }}
+                      >
                         <Text
                           style={{
                             fontSize: 11,
                             color: '#ea5362',
                             fontFamily: 'Montserrat-SemiBold',
-                          }}>
+                          }}
+                        >
                           Qty: {item.quantity}
                         </Text>
                         <Text
@@ -612,9 +650,10 @@ export default function BookingSummary() {
                             color: 'black',
                             marginLeft: 5,
                             fontFamily: 'Montserrat-SemiBold',
-                          }}>
+                          }}
+                        >
                           {' '}
-                          ₹{item.totalPrice}
+                          ₹{formatAmount(item.totalPrice)}/day
                         </Text>
                       </View>
                       {/* <TouchableOpacity style={{marginTop: 10}}>
@@ -626,10 +665,12 @@ export default function BookingSummary() {
                         flex: 0.2,
                         alignItems: 'flex-end',
                         flexDirection: 'row',
-                      }}>
+                      }}
+                    >
                       <TouchableOpacity
                         onPress={() => makeCall(item.sellerId)}
-                        style={{ marginLeft: 10 }}>
+                        style={{ marginLeft: 10 }}
+                      >
                         <Ionicons
                           name="call-outline"
                           color="#3f51b5"
@@ -656,7 +697,8 @@ export default function BookingSummary() {
                       alignItems: 'center',
                       padding: 10,
                       marginBottom: 5,
-                    }}>
+                    }}
+                  >
                     <View style={{ flex: 0.2 }}></View>
                     <View style={{ flex: 0.6 }}>
                       <Text
@@ -664,18 +706,21 @@ export default function BookingSummary() {
                           fontSize: 13,
                           color: 'black',
                           fontFamily: 'Montserrat-Medium',
-                        }}>
+                        }}
+                      >
                         {item.service_name}
                       </Text>
                       <View
-                        style={{ flexDirection: 'row', alignItems: 'center' }}>
+                        style={{ flexDirection: 'row', alignItems: 'center' }}
+                      >
                         <Text
                           style={{
                             fontSize: 11,
                             marginTop: 5,
                             color: '#ea5362',
                             fontFamily: 'Montserrat-SemiBold',
-                          }}>
+                          }}
+                        >
                           Qty: {item.quantity}
                         </Text>
                         <Text
@@ -684,9 +729,10 @@ export default function BookingSummary() {
                             color: 'black',
                             marginLeft: 5,
                             fontFamily: 'Montserrat-SemiBold',
-                          }}>
+                          }}
+                        >
                           {' '}
-                          ₹{item.price}
+                          ₹{formatAmount(item.price)}/day
                         </Text>
                       </View>
                     </View>
@@ -695,10 +741,12 @@ export default function BookingSummary() {
                         flex: 0.2,
                         alignItems: 'flex-end',
                         flexDirection: 'row',
-                      }}>
+                      }}
+                    >
                       <TouchableOpacity
                         onPress={() => makeCall(item.sellerId)}
-                        style={{ marginLeft: 10 }}>
+                        style={{ marginLeft: 10 }}
+                      >
                         <Ionicons
                           name="call-outline"
                           color="#3f51b5"
@@ -724,7 +772,11 @@ export default function BookingSummary() {
               <Image
                 source={require('../../../assets/close-up.jpg')}
                 resizeMode="cover"
-                style={{ width: deviceWidth - 20, height: 135, borderRadius: 5 }}
+                style={{
+                  width: deviceWidth - 20,
+                  height: 135,
+                  borderRadius: 5,
+                }}
               />
               <View
                 style={{
@@ -736,14 +788,16 @@ export default function BookingSummary() {
                   justifyContent: 'center',
                   alignItems: 'center',
                   paddingHorizontal: 10, // Optional for text padding
-                }}>
+                }}
+              >
                 <Text
                   style={{
                     fontSize: 13,
                     color: 'white',
                     textAlign: 'center',
                     fontFamily: 'Montserrat-SemiBold',
-                  }}>
+                  }}
+                >
                   LET'S FIGHT
                 </Text>
                 <Text
@@ -752,7 +806,8 @@ export default function BookingSummary() {
                     color: '#fdb33a',
                     textAlign: 'center',
                     fontFamily: 'Montserrat-ExtraBold',
-                  }}>
+                  }}
+                >
                   HUNGER!
                 </Text>
                 <Text
@@ -761,7 +816,8 @@ export default function BookingSummary() {
                     color: 'white',
                     textAlign: 'center',
                     fontFamily: 'Montserrat-Medium',
-                  }}>
+                  }}
+                >
                   DONATE NOW AND SAVE THEIR LIFE
                 </Text>
                 <Text
@@ -770,7 +826,8 @@ export default function BookingSummary() {
                     color: 'white',
                     textAlign: 'center',
                     fontFamily: 'Montserrat-Medium',
-                  }}>
+                  }}
+                >
                   MORE INFORMATION AT OUR WEBSITE
                 </Text>
                 <TouchableOpacity
@@ -779,7 +836,8 @@ export default function BookingSummary() {
                     Linking.openURL(
                       'https://kadagamfoundation.org/activities/food-donation',
                     )
-                  }>
+                  }
+                >
                   <Text
                     style={{
                       fontSize: 12,
@@ -793,7 +851,8 @@ export default function BookingSummary() {
                       flexDirection: 'row', // to align icon and text
                       alignItems: 'center', // to center items in row
                       justifyContent: 'center', // center content horizontally
-                    }}>
+                    }}
+                  >
                     <MaterialIcons name="fastfood" size={14} color="#f2f2f2" />{' '}
                     DONATE FOOD
                   </Text>
@@ -803,14 +862,16 @@ export default function BookingSummary() {
             <View
               style={{
                 marginBottom: 5,
-              }}>
+              }}
+            >
               <Text
                 style={{
                   fontSize: 14,
                   color: 'black',
                   fontFamily: 'Montserrat-SemiBold',
                   padding: 10,
-                }}>
+                }}
+              >
                 Bill details
               </Text>
               <View
@@ -818,20 +879,23 @@ export default function BookingSummary() {
                   borderTopColor: '#f5f5f5',
                   borderTopWidth: 1,
                   marginBottom: 5,
-                }}></View>
+                }}
+              ></View>
               <View style={{ padding: 10 }}>
                 <View
                   style={{
                     flexDirection: 'row',
                     justifyContent: 'space-between',
-                  }}>
+                  }}
+                >
                   <View>
                     <Text
                       style={{
                         color: 'black',
                         fontSize: 13,
                         fontFamily: 'Montserrat-Medium',
-                      }}>
+                      }}
+                    >
                       Total
                     </Text>
                   </View>
@@ -841,8 +905,9 @@ export default function BookingSummary() {
                         color: 'black',
                         fontSize: 13,
                         fontFamily: 'Montserrat-Medium',
-                      }}>
-                      ₹{orderData?.cart_total?.toFixed(2)}
+                      }}
+                    >
+                      ₹{formatAmount(orderData?.cart_total, 2)}
                     </Text>
                   </View>
                 </View>
@@ -852,14 +917,16 @@ export default function BookingSummary() {
                     flexDirection: 'row',
                     justifyContent: 'space-between',
                     marginTop: 10,
-                  }}>
+                  }}
+                >
                   <View>
                     <Text
                       style={{
                         color: 'black',
                         fontSize: 13,
                         fontFamily: 'Montserrat-Medium',
-                      }}>
+                      }}
+                    >
                       Event Days
                     </Text>
                   </View>
@@ -869,7 +936,8 @@ export default function BookingSummary() {
                         color: 'black',
                         fontSize: 13,
                         fontFamily: 'Montserrat-Medium',
-                      }}>
+                      }}
+                    >
                       {orderData?.number_of_days} Days
                     </Text>
                   </View>
@@ -880,19 +948,22 @@ export default function BookingSummary() {
                     borderWidth: 0.3,
                     marginVertical: 15,
                     borderStyle: 'dashed',
-                  }}></View>
+                  }}
+                ></View>
                 <View
                   style={{
                     flexDirection: 'row',
                     justifyContent: 'space-between',
-                  }}>
+                  }}
+                >
                   <View>
                     <Text
                       style={{
                         color: 'black',
                         fontSize: 13,
                         fontFamily: 'Montserrat-Medium',
-                      }}>
+                      }}
+                    >
                       Base Amount
                     </Text>
                   </View>
@@ -902,71 +973,78 @@ export default function BookingSummary() {
                         color: 'black',
                         fontSize: 13,
                         fontFamily: 'Montserrat-Medium',
-                      }}>
-                      ₹{orderData?.base_amount?.toFixed(2)}
+                      }}
+                    >
+                      ₹{formatAmount(orderData?.base_amount, 2)}
                     </Text>
                   </View>
                 </View>
                 {userDataFromContext?.company_profile[0]?.company_type !==
                   'Others' && (
-                    <View
-                      style={{
-                        flexDirection: 'row',
-                        justifyContent: 'space-between',
-                        marginTop: 10,
-                      }}>
-                      <View>
-                        <Text
-                          style={{
-                            color: 'black',
-                            fontSize: 13,
-                            fontFamily: 'Montserrat-Medium',
-                          }}>
-                          TDS Charges (2%)
-                        </Text>
-                      </View>
-                      <View>
-                        <Text
-                          style={{
-                            color: 'black',
-                            fontSize: 13,
-                            fontFamily: 'Montserrat-Medium',
-                          }}>
-                          ₹{orderData?.tds_deduction?.toFixed(2)}
-                        </Text>
-                      </View>
+                  <View
+                    style={{
+                      flexDirection: 'row',
+                      justifyContent: 'space-between',
+                      marginTop: 10,
+                    }}
+                  >
+                    <View>
+                      <Text
+                        style={{
+                          color: 'black',
+                          fontSize: 13,
+                          fontFamily: 'Montserrat-Medium',
+                        }}
+                      >
+                        TDS Charges (2%)
+                      </Text>
                     </View>
-                  )}
+                    <View>
+                      <Text
+                        style={{
+                          color: 'black',
+                          fontSize: 13,
+                          fontFamily: 'Montserrat-Medium',
+                        }}
+                      >
+                        ₹{formatAmount(orderData?.tds_deduction, 2)}
+                      </Text>
+                    </View>
+                  </View>
+                )}
                 {userDataFromContext?.company_profile[0]?.company_type !==
                   'Others' && (
-                    <View
-                      style={{
-                        flexDirection: 'row',
-                        justifyContent: 'space-between',
-                        marginTop: 10,
-                      }}>
-                      <View>
-                        <Text
-                          style={{
-                            color: 'black',
-                            fontSize: 13,
-                            fontFamily: 'Montserrat-Medium',
-                          }}>
-                          Amount After TDS Deduction
-                        </Text>
-                      </View>
-                      <View>
-                        <Text
-                          style={{
-                            color: 'black',
-                            fontSize: 13,
-                            fontFamily: 'Montserrat-Medium',
-                          }}>
-                          ₹{orderData?.amount_after_deduction?.toFixed(2)}
-                        </Text>
-                      </View>
+                  <View
+                    style={{
+                      flexDirection: 'row',
+                      justifyContent: 'space-between',
+                      marginTop: 10,
+                    }}
+                  >
+                    <View>
+                      <Text
+                        style={{
+                          color: 'black',
+                          fontSize: 13,
+                          fontFamily: 'Montserrat-Medium',
+                        }}
+                      >
+                        Amount After TDS Deduction
+                      </Text>
                     </View>
-                  )}
+                    <View>
+                      <Text
+                        style={{
+                          color: 'black',
+                          fontSize: 13,
+                          fontFamily: 'Montserrat-Medium',
+                        }}
+                      >
+                        ₹{formatAmount(orderData?.amount_after_deduction, 2)}
+                      </Text>
+                    </View>
+                  </View>
+                )}
                 {/* <View
                   style={{
                     flexDirection: 'row',
@@ -989,7 +1067,7 @@ export default function BookingSummary() {
                         color: 'black',
                         fontFamily: 'Montserrat-Medium',
                       }}>
-                      ₹{orderData?.gst_applied_value?.toFixed(2)}
+                      ₹{formatAmount(orderData?.gst_applied_value, 2)}
                     </Text>
                   </View>
                 </View> */}
@@ -999,14 +1077,16 @@ export default function BookingSummary() {
                     flexDirection: 'row',
                     justifyContent: 'space-between',
                     marginTop: 10,
-                  }}>
+                  }}
+                >
                   <View>
                     <Text
                       style={{
                         color: 'black',
                         fontFamily: 'Montserrat-Medium',
                         fontSize: 13,
-                      }}>
+                      }}
+                    >
                       CGST (9%)
                     </Text>
                   </View>
@@ -1015,13 +1095,14 @@ export default function BookingSummary() {
                       style={{
                         color: 'black',
                         fontFamily: 'Montserrat-Medium',
-                      }}>
+                      }}
+                    >
                       <MaterialIcons
                         name="currency-rupee"
                         size={14}
                         color="black"
                       />
-                      {(orderData?.gst_applied_value / 2)?.toFixed(2)}
+                      {formatAmount(orderData?.gst_applied_value / 2, 2)}
                     </Text>
                   </View>
                 </View>
@@ -1030,14 +1111,16 @@ export default function BookingSummary() {
                     flexDirection: 'row',
                     justifyContent: 'space-between',
                     marginTop: 10,
-                  }}>
+                  }}
+                >
                   <View>
                     <Text
                       style={{
                         color: 'black',
                         fontFamily: 'Montserrat-Medium',
                         fontSize: 13,
-                      }}>
+                      }}
+                    >
                       SGST (9%)
                     </Text>
                   </View>
@@ -1047,13 +1130,14 @@ export default function BookingSummary() {
                         color: 'black',
                         fontFamily: 'Montserrat-Medium',
                         fontSize: 14,
-                      }}>
+                      }}
+                    >
                       <MaterialIcons
                         name="currency-rupee"
                         size={13}
                         color="black"
                       />
-                      {(orderData?.gst_applied_value / 2)?.toFixed(2)}
+                      {formatAmount(orderData?.gst_applied_value / 2, 2)}
                     </Text>
                   </View>
                 </View>
@@ -1062,14 +1146,16 @@ export default function BookingSummary() {
                     flexDirection: 'row',
                     justifyContent: 'space-between',
                     marginTop: 10,
-                  }}>
+                  }}
+                >
                   <View>
                     <Text
                       style={{
                         color: 'black',
                         fontFamily: 'Montserrat-SemiBold',
                         fontSize: 15,
-                      }}>
+                      }}
+                    >
                       Bill total
                     </Text>
                   </View>
@@ -1079,9 +1165,10 @@ export default function BookingSummary() {
                         color: 'black',
                         fontFamily: 'Montserrat-SemiBold',
                         fontSize: 15,
-                      }}>
+                      }}
+                    >
                       {' '}
-                      ₹{orderData?.paid_amount?.toFixed(2)}
+                      ₹{formatAmount(orderData?.paid_amount, 2)}
                     </Text>
                   </View>
                 </View>
@@ -1098,21 +1185,24 @@ export default function BookingSummary() {
                 backgroundColor: 'yellow',
                 // elevation: 1,
                 paddingVertical: 10,
-              }}>
+              }}
+            >
               <TouchableOpacity
                 // style={{flex: 0.5}}
                 onPress={() => {
                   navigation.navigate('InvoiceFormat', {
                     bookingInfo: orderData,
                   });
-                }}>
+                }}
+              >
                 <Text
                   style={{
                     color: '#053879',
                     fontSize: 14,
                     fontFamily: 'Montserrat-Medium',
                     textAlign: 'center',
-                  }}>
+                  }}
+                >
                   <MaterialCommunityIcons
                     name="file-document"
                     size={20}
@@ -1131,7 +1221,8 @@ export default function BookingSummary() {
             <View
               style={{
                 marginBottom: 5,
-              }}>
+              }}
+            >
               <Text
                 style={{
                   fontSize: 14,
@@ -1139,7 +1230,8 @@ export default function BookingSummary() {
                   fontFamily: 'Montserrat-SemiBold',
                   padding: 10,
                   color: 'black',
-                }}>
+                }}
+              >
                 Order details
               </Text>
               <View
@@ -1147,14 +1239,16 @@ export default function BookingSummary() {
                   borderTopColor: '#c9c9c9ff',
                   borderTopWidth: 1,
                   marginBottom: 5,
-                }}></View>
+                }}
+              ></View>
               <View style={{ padding: 10 }}>
                 <Text
                   style={{
                     fontSize: 12,
                     color: 'black',
                     fontFamily: 'Montserrat-SemiBold',
-                  }}>
+                  }}
+                >
                   Order id
                 </Text>
                 <Text
@@ -1163,7 +1257,8 @@ export default function BookingSummary() {
                     color: 'black',
                     fontFamily: 'Montserrat-Medium',
                     marginVertical: 3,
-                  }}>
+                  }}
+                >
                   {orderData?.order_id}
                   {/* INV{orderData?._id?.slice(-6)?.toUpperCase()} */}
                 </Text>
@@ -1173,7 +1268,8 @@ export default function BookingSummary() {
                       fontSize: 12,
                       color: 'black',
                       fontFamily: 'Montserrat-SemiBold',
-                    }}>
+                    }}
+                  >
                     Event Name
                   </Text>
                   <Text
@@ -1182,7 +1278,8 @@ export default function BookingSummary() {
                       color: 'black',
                       fontFamily: 'Montserrat-Medium',
                       marginVertical: 3,
-                    }}>
+                    }}
+                  >
                     {orderData?.event_name}
                   </Text>
                 </View>
@@ -1192,7 +1289,8 @@ export default function BookingSummary() {
                       fontSize: 12,
                       color: 'black',
                       fontFamily: 'Montserrat-SemiBold',
-                    }}>
+                    }}
+                  >
                     Payment
                   </Text>
                   <Text
@@ -1201,7 +1299,8 @@ export default function BookingSummary() {
                       color: 'black',
                       fontFamily: 'Montserrat-Medium',
                       marginVertical: 3,
-                    }}>
+                    }}
+                  >
                     {orderData?.payment_method}
                   </Text>
                 </View>
@@ -1211,7 +1310,8 @@ export default function BookingSummary() {
                       fontSize: 12,
                       color: 'black',
                       fontFamily: 'Montserrat-SemiBold',
-                    }}>
+                    }}
+                  >
                     Receiver
                   </Text>
                   <Text
@@ -1221,7 +1321,8 @@ export default function BookingSummary() {
                       // color: '#ff6666',
                       fontFamily: 'Montserrat-Medium',
                       //
-                    }}>
+                    }}
+                  >
                     {orderData?.receiver_name},
                   </Text>
                   <Text
@@ -1230,7 +1331,8 @@ export default function BookingSummary() {
                       color: 'black',
                       fontFamily: 'Montserrat-Medium',
                       marginVertical: 3,
-                    }}>
+                    }}
+                  >
                     +91 {orderData?.receiver_mobilenumber},
                   </Text>
                 </View>
@@ -1240,7 +1342,8 @@ export default function BookingSummary() {
                       fontSize: 12,
                       color: 'black',
                       fontFamily: 'Montserrat-SemiBold',
-                    }}>
+                    }}
+                  >
                     Address
                   </Text>
                   <Text
@@ -1250,7 +1353,8 @@ export default function BookingSummary() {
                       // color: '#ff6666',
                       fontFamily: 'Montserrat-Medium',
                       //
-                    }}>
+                    }}
+                  >
                     {orderData?.venue_name},
                   </Text>
                   <Text
@@ -1259,7 +1363,8 @@ export default function BookingSummary() {
                       color: 'black',
                       fontFamily: 'Montserrat-Medium',
                       marginVertical: 3,
-                    }}>
+                    }}
+                  >
                     {orderData?.event_location},
                   </Text>
                 </View>
@@ -1269,7 +1374,8 @@ export default function BookingSummary() {
                       fontSize: 12,
                       color: 'black',
                       fontFamily: 'Montserrat-SemiBold',
-                    }}>
+                    }}
+                  >
                     Event Date
                   </Text>
                   <Text
@@ -1278,7 +1384,8 @@ export default function BookingSummary() {
                       color: 'black',
                       fontFamily: 'Montserrat-Medium',
                       marginVertical: 3,
-                    }}>
+                    }}
+                  >
                     Start Date - {orderData?.event_start_date}
                   </Text>
                   <Text
@@ -1287,7 +1394,8 @@ export default function BookingSummary() {
                       color: 'black',
                       fontFamily: 'Montserrat-Medium',
                       marginVertical: 3,
-                    }}>
+                    }}
+                  >
                     End Date - {orderData?.event_end_date}
                   </Text>
                   <Text
@@ -1296,7 +1404,8 @@ export default function BookingSummary() {
                       color: 'black',
                       fontFamily: 'Montserrat-Medium',
                       marginVertical: 3,
-                    }}>
+                    }}
+                  >
                     Event Main Date - {orderData?.event_date}
                   </Text>
                 </View>
@@ -1306,7 +1415,8 @@ export default function BookingSummary() {
                       fontSize: 12,
                       color: 'black',
                       fontFamily: 'Montserrat-SemiBold',
-                    }}>
+                    }}
+                  >
                     Event Time
                   </Text>
                   <Text
@@ -1315,7 +1425,8 @@ export default function BookingSummary() {
                       color: 'black',
                       fontFamily: 'Montserrat-Medium',
                       marginVertical: 3,
-                    }}>
+                    }}
+                  >
                     Start Time - {orderData?.event_start_time}
                   </Text>
                   <Text
@@ -1324,7 +1435,8 @@ export default function BookingSummary() {
                       color: 'black',
                       fontFamily: 'Montserrat-Medium',
                       marginVertical: 3,
-                    }}>
+                    }}
+                  >
                     End Time - {orderData?.event_end_time}
                   </Text>
                 </View>
@@ -1334,7 +1446,8 @@ export default function BookingSummary() {
                       fontSize: 12,
                       color: 'black',
                       fontFamily: 'Montserrat-SemiBold',
-                    }}>
+                    }}
+                  >
                     Rehearsal Date
                   </Text>
                   <Text
@@ -1343,7 +1456,8 @@ export default function BookingSummary() {
                       color: 'black',
                       fontFamily: 'Montserrat-Medium',
                       marginVertical: 3,
-                    }}>
+                    }}
+                  >
                     {orderData?.rehearsal_date}
                   </Text>
                 </View>
@@ -1353,7 +1467,8 @@ export default function BookingSummary() {
                       fontSize: 12,
                       color: 'black',
                       fontFamily: 'Montserrat-SemiBold',
-                    }}>
+                    }}
+                  >
                     Rehearsal Time
                   </Text>
                   <Text
@@ -1362,7 +1477,8 @@ export default function BookingSummary() {
                       color: 'black',
                       fontFamily: 'Montserrat-Medium',
                       marginVertical: 3,
-                    }}>
+                    }}
+                  >
                     Start Time - {orderData?.rehearsal_start_time}
                   </Text>
                   <Text
@@ -1371,7 +1487,8 @@ export default function BookingSummary() {
                       color: 'black',
                       fontFamily: 'Montserrat-Medium',
                       marginVertical: 3,
-                    }}>
+                    }}
+                  >
                     End Time - {orderData?.rehearsal_end_time}
                   </Text>
                 </View>
@@ -1381,7 +1498,8 @@ export default function BookingSummary() {
                       fontSize: 12,
                       color: 'black',
                       fontFamily: 'Montserrat-SemiBold',
-                    }}>
+                    }}
+                  >
                     Setup Date
                   </Text>
                   <Text
@@ -1390,7 +1508,8 @@ export default function BookingSummary() {
                       color: 'black',
                       fontFamily: 'Montserrat-Medium',
                       marginVertical: 3,
-                    }}>
+                    }}
+                  >
                     Start Date - {orderData?.setup_start_date}
                   </Text>
                   <Text
@@ -1399,7 +1518,8 @@ export default function BookingSummary() {
                       color: 'black',
                       fontFamily: 'Montserrat-Medium',
                       marginVertical: 3,
-                    }}>
+                    }}
+                  >
                     End Date - {orderData?.setup_end_date}
                   </Text>
                 </View>
@@ -1409,7 +1529,8 @@ export default function BookingSummary() {
                       fontSize: 12,
                       color: 'black',
                       fontFamily: 'Montserrat-SemiBold',
-                    }}>
+                    }}
+                  >
                     Setup Timing
                   </Text>
                   <Text
@@ -1418,7 +1539,8 @@ export default function BookingSummary() {
                       color: 'black',
                       fontFamily: 'Montserrat-Medium',
                       marginVertical: 3,
-                    }}>
+                    }}
+                  >
                     Start Time - {orderData?.setup_start_time}
                   </Text>
                   <Text
@@ -1427,7 +1549,8 @@ export default function BookingSummary() {
                       color: 'black',
                       fontFamily: 'Montserrat-Medium',
                       marginVertical: 3,
-                    }}>
+                    }}
+                  >
                     End Time - {orderData?.setup_end_time}
                   </Text>
                 </View>
@@ -1438,14 +1561,16 @@ export default function BookingSummary() {
                       flexDirection: 'row',
                       justifyContent: 'space-between',
                       alignItems: 'center',
-                    }}>
+                    }}
+                  >
                     <Text
                       style={{
                         fontSize: 12,
                         color: 'black',
                         flex: 0.6,
                         fontFamily: 'Montserrat-SemiBold',
-                      }}>
+                      }}
+                    >
                       Invitation
                     </Text>
                     <View style={{ flex: 0.6, alignItems: 'flex-end' }}>
@@ -1467,14 +1592,16 @@ export default function BookingSummary() {
                       flexDirection: 'row',
                       justifyContent: 'space-between',
                       alignItems: 'center',
-                    }}>
+                    }}
+                  >
                     <Text
                       style={{
                         fontSize: 12,
                         flex: 0.6,
                         color: 'black',
                         fontFamily: 'Montserrat-SemiBold',
-                      }}>
+                      }}
+                    >
                       Gate pass
                     </Text>
                     <View style={{ flex: 0.6, alignItems: 'flex-end' }}>
@@ -1489,20 +1616,23 @@ export default function BookingSummary() {
                     </View>
                   </View>
                 )}
-                {orderData?.order_status === "Order Cancelled" && (
+                {orderData?.order_status === 'Order Cancelled' && (
                   <View
                     style={{
-                      padding: 10, marginTop: 10,
-                      borderStyle: "dotted",
+                      padding: 10,
+                      marginTop: 10,
+                      borderStyle: 'dotted',
                       borderWidth: 1,
-                      borderColor: "#b10000ee"
-                    }}>
+                      borderColor: '#b10000ee',
+                    }}
+                  >
                     <Text
                       style={{
                         fontSize: 12,
                         color: '#b10000ee',
                         fontFamily: 'Montserrat-SemiBold',
-                      }}>
+                      }}
+                    >
                       Reason For Cancelled
                     </Text>
                     <Text
@@ -1511,7 +1641,8 @@ export default function BookingSummary() {
                         color: '#b10000ee',
                         fontFamily: 'Montserrat-Medium',
                         marginVertical: 3,
-                      }}>
+                      }}
+                    >
                       {orderData?.cancel_reason}
                     </Text>
                     <Text
@@ -1520,7 +1651,8 @@ export default function BookingSummary() {
                         color: 'black',
                         fontFamily: 'Montserrat-Medium',
                         marginVertical: 3,
-                      }}>
+                      }}
+                    >
                       {orderData?.cancelled_date}
                     </Text>
                   </View>
@@ -1536,7 +1668,8 @@ export default function BookingSummary() {
               borderTopColor: '#eeeeeeff',
               borderTopWidth: 1,
               padding: 15,
-            }}>
+            }}
+          >
             <View style={{ flex: 0.5 }}>{handlingEventStatus()}</View>
             <TouchableOpacity
               onPress={() => {
@@ -1545,14 +1678,16 @@ export default function BookingSummary() {
                   eventid: orderData._id,
                 });
               }}
-              style={{ flex: 0.5 }}>
+              style={{ flex: 0.5 }}
+            >
               <Text
                 style={{
                   color: '#053879',
                   fontSize: 14,
                   fontFamily: 'Montserrat-Medium',
                   textAlign: 'center',
-                }}>
+                }}
+              >
                 <FontAwesome6 name="ticket" size={20} color="#053879" /> Raise
                 Ticket
               </Text>
@@ -1570,8 +1705,9 @@ export default function BookingSummary() {
             paddingVertical: 10,
             paddingHorizontal: 20,
             // height: 700,
-          }}>
-          <View >
+          }}
+        >
+          <View>
             <ScrollView>
               <View style={{ flexDirection: 'row' }}>
                 <View style={{ flex: 0.9 }}>
@@ -1582,7 +1718,8 @@ export default function BookingSummary() {
                       color: 'black',
                       textAlign: 'center',
                       fontFamily: 'Montserrat-SemiBold',
-                    }}>
+                    }}
+                  >
                     CANCELLATION FEES AND REFUNDS POLICY
                   </Text>
                 </View>
@@ -1593,7 +1730,8 @@ export default function BookingSummary() {
                       marginVertical: 10,
                       flexDirection: 'row',
                       justifyContent: 'center',
-                    }}>
+                    }}
+                  >
                     <AntDesign name="closecircle" size={25} color="black" />
                   </TouchableOpacity>
                 </View>
@@ -1709,7 +1847,8 @@ export default function BookingSummary() {
                       color: 'black',
                       fontFamily: 'Montserrat-Medium',
                       marginTop: 6,
-                    }}>
+                    }}
+                  >
                     By clicking here, I state that I have read and understood
                     the cancellation policy.
                   </Text>
@@ -1720,8 +1859,10 @@ export default function BookingSummary() {
                   flexDirection: 'row',
                   marginTop: 30,
                   justifyContent: 'space-between',
-                  paddingHorizontal: 30, marginBottom: 150
-                }}>
+                  paddingHorizontal: 30,
+                  marginBottom: 150,
+                }}
+              >
                 <TouchableOpacity
                   onPress={cancelOrder}
                   style={{
@@ -1730,13 +1871,15 @@ export default function BookingSummary() {
                     paddingVertical: 10,
                     borderRadius: 5,
                     paddingHorizontal: 10,
-                  }}>
+                  }}
+                >
                   <Text
                     style={{
                       color: 'white',
                       textAlign: 'center',
                       fontFamily: 'Montserrat-SemiBold',
-                    }}>
+                    }}
+                  >
                     Cancel Event
                   </Text>
                 </TouchableOpacity>
@@ -1758,7 +1901,8 @@ export default function BookingSummary() {
                       </Text>
                     </TouchableOpacity> */}
               </View>
-            </ScrollView>    </View>
+            </ScrollView>{' '}
+          </View>
         </View>
       </Modal>
       {/* RESCHEDULE EVENT POPUP */}
@@ -1769,7 +1913,8 @@ export default function BookingSummary() {
             marginVertical: 10,
             flexDirection: 'row',
             justifyContent: 'center',
-          }}>
+          }}
+        >
           <AntDesign name="closecircle" size={25} color="black" />
         </TouchableOpacity>
         <View
@@ -1780,7 +1925,8 @@ export default function BookingSummary() {
             paddingVertical: 10,
             paddingHorizontal: 20,
             height: 700,
-          }}>
+          }}
+        >
           <ScrollView>
             <Text
               style={{
@@ -1789,7 +1935,8 @@ export default function BookingSummary() {
                 color: 'black',
                 textAlign: 'center',
                 fontFamily: 'Montserrat-SemiBold',
-              }}>
+              }}
+            >
               RESCHDEULING POLICY
             </Text>
             <View style={{ marginVertical: 10 }}>
@@ -1903,7 +2050,8 @@ export default function BookingSummary() {
                       color: 'black',
                       fontFamily: 'Montserrat-Medium',
                       marginTop: 6,
-                    }}>
+                    }}
+                  >
                     By clicking here, I state that I have read and understood
                     the cancellation policy.
                   </Text>
@@ -1915,7 +2063,8 @@ export default function BookingSummary() {
                   marginTop: 30,
                   justifyContent: 'space-between',
                   // paddingHorizontal: 30,
-                }}>
+                }}
+              >
                 <TouchableOpacity
                   onPress={cancelOrder}
                   style={{
@@ -1924,13 +2073,15 @@ export default function BookingSummary() {
                     paddingVertical: 10,
                     borderRadius: 5,
                     paddingHorizontal: 10,
-                  }}>
+                  }}
+                >
                   <Text
                     style={{
                       color: 'white',
                       textAlign: 'center',
                       fontFamily: 'Montserrat-SemiBold',
-                    }}>
+                    }}
+                  >
                     Cancel Event
                   </Text>
                 </TouchableOpacity>
@@ -1941,13 +2092,15 @@ export default function BookingSummary() {
                     paddingVertical: 10,
                     paddingHorizontal: 15,
                     borderRadius: 5,
-                  }}>
+                  }}
+                >
                   <Text
                     style={{
                       color: 'white',
                       textAlign: 'center',
                       fontFamily: 'Montserrat-SemiBold',
-                    }}>
+                    }}
+                  >
                     Reschedule Event
                   </Text>
                 </TouchableOpacity>

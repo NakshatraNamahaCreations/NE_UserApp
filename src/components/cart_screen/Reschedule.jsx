@@ -29,6 +29,7 @@ import axios from 'axios';
 import {useUserContext} from '../../utilities/UserContext';
 import THEMECOLOR from '../../utilities/color';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { formatAmount } from '../../utilities/formatAmount';
 
 const Reschedule = () => {
   const navigation = useNavigation();
@@ -522,7 +523,7 @@ const Reschedule = () => {
                       fontSize: 12,
                       fontFamily: 'Montserrat-Medium',
                     }}>
-                    ₹{item.productPrice}
+                    ₹{formatAmount(item.productPrice)}
                   </Text>
                 </View>
               </View>
@@ -603,7 +604,7 @@ const Reschedule = () => {
                         fontSize: 12,
                         fontFamily: 'Montserrat-Medium',
                       }}>
-                      ₹{item.totalPrice}
+                      ₹{formatAmount(item.totalPrice)}
                     </Text>
                   </View>
                 </View>
@@ -674,7 +675,7 @@ const Reschedule = () => {
                       fontSize: 12,
                       fontFamily: 'Montserrat-Medium',
                     }}>
-                    ₹{item.totalPrice}
+                    ₹{formatAmount(item.totalPrice)}
                   </Text>
                 </View>
               </View>
@@ -1741,7 +1742,7 @@ const Reschedule = () => {
                     size={13}
                     color="black"
                   />
-                  {events?.cart_total.toFixed(2)}
+                  {formatAmount(events?.cart_total, 2)}
                 </Text>
               </View>
             </View>
@@ -1809,7 +1810,7 @@ const Reschedule = () => {
                     size={13}
                     color="black"
                   />
-                events?.sub_total.toFixed(2)
+                formatAmount(events?.sub_total, 2)
                 </Text>
               </View>
             </View>
@@ -1842,7 +1843,7 @@ const Reschedule = () => {
                     size={14}
                     color="black"
                   />
-                  {(events?.gst_applied_value / 2).toFixed(2)}
+                  {formatAmount(events?.gst_applied_value / 2, 2)}
                 </Text>
               </View>
             </View>
@@ -1875,7 +1876,7 @@ const Reschedule = () => {
                     size={13}
                     color="black"
                   />
-                  {(events?.gst_applied_value / 2).toFixed(2)}
+                  {formatAmount(events?.gst_applied_value / 2, 2)}
                 </Text>
               </View>
             </View>
@@ -1909,7 +1910,7 @@ const Reschedule = () => {
                     size={13}
                     color="black"
                   />
-                  {events.paid_amount.toFixed(2)}
+                  {formatAmount(events.paid_amount, 2)}
                 </Text>
               </View>
             </View> */}
@@ -1942,7 +1943,7 @@ const Reschedule = () => {
                       color="black"
                     />
                     {/* 1025000{' '} */}
-                    {events?.cart_total?.toFixed(2)}
+                    {formatAmount(events?.cart_total, 2)}
                   </Text>
                 </View>
               </View>
@@ -2008,7 +2009,7 @@ const Reschedule = () => {
                       size={14}
                       color="black"
                     />
-                    {events?.base_amount?.toFixed(2)}
+                    {formatAmount(events?.base_amount, 2)}
                   </Text>
                 </View>
               </View>
@@ -2042,7 +2043,7 @@ const Reschedule = () => {
                         size={14}
                         color="black"
                       />
-                      {events?.tds_deduction?.toFixed(2)}
+                      {formatAmount(events?.tds_deduction, 2)}
                     </Text>
                   </View>
                 </View>
@@ -2077,7 +2078,7 @@ const Reschedule = () => {
                         size={14}
                         color="black"
                       />
-                      {events?.amount_after_deduction?.toFixed(2)}
+                      {formatAmount(events?.amount_after_deduction, 2)}
                     </Text>
                   </View>
                 </View>
@@ -2109,7 +2110,7 @@ const Reschedule = () => {
                       size={14}
                       color="black"
                     />
-                    {(events?.gst_applied_value / 2)?.toFixed(2)}
+                    {formatAmount(events?.gst_applied_value / 2, 2)}
                   </Text>
                 </View>
               </View>
@@ -2140,7 +2141,7 @@ const Reschedule = () => {
                       size={14}
                       color="black"
                     />
-                    {(events?.gst_applied_value / 2)?.toFixed(2)}
+                    {formatAmount(events?.gst_applied_value / 2, 2)}
                   </Text>
                 </View>
               </View>
@@ -2172,7 +2173,7 @@ const Reschedule = () => {
                       size={13}
                       color="black"
                     />
-                    {(events?.gst_applied_value / 2)?.toFixed(2)}
+                    {formatAmount(events?.gst_applied_value / 2, 2)}
                   </Text>
                 </View>
               </View> */}
@@ -2206,7 +2207,7 @@ const Reschedule = () => {
                       color="black"
                     />
                     {/* 10,45,000{' '} */}
-                    {events?.paid_amount?.toFixed(2)}
+                    {formatAmount(events?.paid_amount, 2)}
                   </Text>
                 </View>
               </View>

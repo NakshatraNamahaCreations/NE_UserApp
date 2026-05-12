@@ -19,6 +19,7 @@ import SortModal from './SortModal';
 import useBackHandler from '../../utilities/useBackHandler';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useProductContext } from '../../utilities/AvailableProduct';
+import { formatAmount } from '../../utilities/formatAmount';
 
 const calculateAverageRating = reviews => {
   if (!reviews || reviews.length === 0) return 0;
@@ -33,18 +34,10 @@ const ProductCard = React.memo(function ProductCard({
   onPress,
 }) {
   return (
-    <Pressable
-      style={[styles.card, { width: itemWidth }]}
-      onPress={onPress}>
-      <Image
-        style={styles.cardImage}
-        source={{ uri: item.product_image[0] }}
-      />
+    <Pressable style={[styles.card, { width: itemWidth }]} onPress={onPress}>
+      <Image style={styles.cardImage} source={{ uri: item.product_image[0] }} />
       <View style={{ paddingHorizontal: 5 }}>
-        <Text
-          style={styles.cardName}
-          numberOfLines={1}
-          ellipsizeMode="tail">
+        <Text style={styles.cardName} numberOfLines={1} ellipsizeMode="tail">
           {item.product_name}
         </Text>
         <View style={styles.ratingContainer}>
@@ -52,7 +45,9 @@ const ProductCard = React.memo(function ProductCard({
           <Text style={styles.productRating}>{averageRating}</Text>
         </View>
         <View style={{ flexDirection: 'row' }}>
-          <Text style={styles.cardPrice}>₹ {item.product_price}</Text>
+          <Text style={styles.cardPrice}>
+            ₹{formatAmount(item.product_price)}/day
+          </Text>
         </View>
       </View>
     </Pressable>
@@ -167,10 +162,7 @@ function ProductFiltered() {
 
   const keyExtractor = useCallback(item => item._id, []);
 
-  const ListFooter = useMemo(
-    () => <View style={{ height: 80 }} />,
-    [],
-  );
+  const ListFooter = useMemo(() => <View style={{ height: 80 }} />, []);
 
   if (loading) {
     return (
@@ -180,7 +172,8 @@ function ProductFiltered() {
           justifyContent: 'center',
           alignItems: 'center',
           position: 'relative',
-        }}>
+        }}
+      >
         <ActivityIndicator size="large" color="#0a6fe8" />
       </View>
     );
@@ -197,7 +190,8 @@ function ProductFiltered() {
           alignItems: 'center',
           paddingVertical: 14,
           paddingHorizontal: 10,
-        }}>
+        }}
+      >
         <Pressable style={{ marginLeft: 10 }} onPress={handleGoBack}>
           <Ionicons name="arrow-back" size={25} color="black" />
         </Pressable>
@@ -209,7 +203,8 @@ function ProductFiltered() {
             marginLeft: 30,
             fontFamily: 'Montserrat-SemiBold',
             width: '100%',
-          }}>
+          }}
+        >
           {category.categoryName}
         </Text>
       </View>
@@ -223,7 +218,8 @@ function ProductFiltered() {
               alignItems: 'center',
               marginHorizontal: 5,
               marginBottom: 5,
-            }}>
+            }}
+          >
             <View style={{ flex: 0.3 }}>
               <Pressable
                 onPress={toggleSortModal}
@@ -234,14 +230,16 @@ function ProductFiltered() {
                   paddingVertical: 15,
                   backgroundColor: 'white',
                   paddingHorizontal: 10,
-                }}>
+                }}
+              >
                 <Text
                   style={{
                     color: '#2f2f2f',
                     fontSize: 13,
                     fontFamily: 'Montserrat-SemiBold',
                     textAlign: 'center',
-                  }}>
+                  }}
+                >
                   Sort{' '}
                   <MaterialCommunityIcons
                     name="sort"
@@ -327,13 +325,13 @@ const styles = StyleSheet.create({
   },
   cardName: {
     color: 'black',
-    fontSize: 13,
+    fontSize: 14,
     marginBottom: 3,
     fontFamily: 'Montserrat-SemiBold',
     width: '100%',
   },
   cardPrice: {
-    fontSize: 14,
+    fontSize: 12,
     color: 'black',
     marginVertical: 5,
     fontFamily: 'Montserrat-SemiBold',

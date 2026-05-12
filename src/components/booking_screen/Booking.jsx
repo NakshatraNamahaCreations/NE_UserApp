@@ -25,6 +25,7 @@ import { useUserContext } from '../../utilities/UserContext';
 import THEMECOLOR from '../../utilities/color';
 import useBackHandler from '../../utilities/useBackHandler';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { formatAmount } from '../../utilities/formatAmount';
 
 export default function Booking() {
   useBackHandler();
@@ -443,7 +444,7 @@ export default function Booking() {
                             color: 'black',
                             fontFamily: 'Montserrat-Medium',
                           }}>
-                          ₹ {item.paid_amount.toFixed(2)}
+                          ₹ {formatAmount(item.paid_amount, 2)}
                         </Text>
                         <Entypo name="dot-single" size={20} color="gray" />
                         <Text

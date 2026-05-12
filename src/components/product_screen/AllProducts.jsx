@@ -23,6 +23,7 @@ import StarRating from '../Ratings/StarRating';
 import { AllProductLoader, ProductLoader } from '../Loaders/ContentLoader';
 import THEMECOLOR from '../../utilities/color';
 import useBackHandler from '../../utilities/useBackHandler';
+import { formatAmount } from '../../utilities/formatAmount';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useProductContext } from '../../utilities/AvailableProduct';
 
@@ -188,7 +189,7 @@ function AllProducts() {
                     size={13}
                     color="black"
                   /> */}
-                  ₹{item.product_price}{' '}
+                  ₹{formatAmount(item.product_price)}
                   <Text
                     style={{
                       fontSize: 9,
@@ -196,7 +197,7 @@ function AllProducts() {
                       marginVertical: 3,
                       fontFamily: 'Montserrat-Bold',
                     }}>
-                    Per Day
+                    /day
                   </Text>
                 </Text>
                 {/* <Text
@@ -217,7 +218,7 @@ function AllProducts() {
                   fontFamily: 'Montserrat-Medium',
                   textDecorationLine: 'line-through',
                 }}>
-                ₹ {item.mrp_rate}
+                ₹{formatAmount(item.mrp_rate)}
               </Text>
             </View>
           </View>

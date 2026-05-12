@@ -1,5 +1,11 @@
 import { useNavigation, useRoute } from '@react-navigation/native';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import {
   View,
   Text,
@@ -10,11 +16,18 @@ import {
   Button,
   Modal,
   TextInput,
-  Alert, 
+  Alert,
   ActivityIndicator,
   StatusBar,
+  FlatList,
+  Dimensions,
 } from 'react-native';
+
+const { width: deviceWidth } = Dimensions.get('window');
+const CAROUSEL_WIDTH = deviceWidth - 20;
+const AUTO_SCROLL_INTERVAL = 3000;
 import THEMECOLOR from '../../utilities/color';
+import { formatAmount } from '../../utilities/formatAmount';
 import axios from 'axios';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import { useUserContext } from '../../utilities/UserContext';
@@ -50,9 +63,10 @@ function SingleService() {
   );
 
   // const selectedAddons = currentService?.addons || [];
-  const [selectedImage, setSelectedImage] = useState(
-    singleService.additional_images[0],
-  );
+  const carouselImages = singleService?.additional_images || [];
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const carouselRef = useRef(null);
+  const autoScrollRef = useRef(null);
   const [modalVisible, setModalVisible] = useState(false);
   const [adult, setAdult] = useState('');
   const [child, setChild] = useState('');
@@ -87,6 +101,30 @@ function SingleService() {
   useEffect(() => {
     fetchAddOnsList();
   }, []);
+
+  useEffect(() => {
+    if (carouselImages.length < 2) return undefined;
+    autoScrollRef.current = setInterval(() => {
+      setActiveImageIndex(prev => {
+        const next = (prev + 1) % carouselImages.length;
+        carouselRef.current?.scrollToIndex({ index: next, animated: true });
+        return next;
+      });
+    }, AUTO_SCROLL_INTERVAL);
+    return () => {
+      if (autoScrollRef.current) clearInterval(autoScrollRef.current);
+    };
+  }, [carouselImages.length]);
+
+  const handleCarouselScrollEnd = e => {
+    const idx = Math.round(e.nativeEvent.contentOffset.x / CAROUSEL_WIDTH);
+    if (idx !== activeImageIndex) setActiveImageIndex(idx);
+  };
+
+  const handleThumbnailPress = index => {
+    setActiveImageIndex(index);
+    carouselRef.current?.scrollToIndex({ index, animated: true });
+  };
 
   // console.log('addOnsList', addOnsList);
 
@@ -159,7 +197,7 @@ function SingleService() {
         commissionPercentage: serviceData.commission_percentage || 22,
         addons: selectedAddons,
       }),
-    ); 
+    );
     //  Alert.alert('Added to cart');
   };
 
@@ -237,23 +275,60 @@ function SingleService() {
             style={{
               marginBottom: 10,
               padding: 10,
-            }}>
-            {/* Large Main Image */}
-            <Image style={styles.mainImage} source={{ uri: selectedImage }} />
+            }}
+          >
+            {/* Auto-scrolling Main Image Carousel (also supports manual swipe) */}
+            <FlatList
+              ref={carouselRef}
+              data={carouselImages}
+              keyExtractor={(_, index) => `carousel-${index}`}
+              horizontal
+              pagingEnabled
+              showsHorizontalScrollIndicator={false}
+              onMomentumScrollEnd={handleCarouselScrollEnd}
+              getItemLayout={(_, index) => ({
+                length: CAROUSEL_WIDTH,
+                offset: CAROUSEL_WIDTH * index,
+                index,
+              })}
+              renderItem={({ item }) => (
+                <Image
+                  style={[styles.mainImage, { width: CAROUSEL_WIDTH }]}
+                  source={{ uri: item }}
+                />
+              )}
+            />
+
+            {/* Pagination dots */}
+            {carouselImages.length > 1 && (
+              <View style={styles.dotsRow}>
+                {carouselImages.map((_, index) => (
+                  <View
+                    key={`dot-${index}`}
+                    style={[
+                      styles.dot,
+                      index === activeImageIndex && styles.dotActive,
+                    ]}
+                  />
+                ))}
+              </View>
+            )}
 
             {/* Thumbnail Image Carousel */}
             <ScrollView
               horizontal
               showsHorizontalScrollIndicator={false}
-              style={styles.thumbnailContainer}>
-              {singleService.additional_images.map((img, index) => (
+              style={styles.thumbnailContainer}
+            >
+              {carouselImages.map((img, index) => (
                 <TouchableOpacity
                   key={index}
-                  onPress={() => setSelectedImage(img)}>
+                  onPress={() => handleThumbnailPress(index)}
+                >
                   <Image
                     style={[
                       styles.thumbnailImage,
-                      selectedImage === img && styles.selectedThumbnail,
+                      activeImageIndex === index && styles.selectedThumbnail,
                     ]}
                     source={{ uri: img }}
                   />
@@ -269,20 +344,25 @@ function SingleService() {
 
               <View style={styles.priceRow}>
                 <View>
-                  <Text style={styles.priceText}>₹{singleService?.price}</Text>
+                  <Text style={styles.priceText}>
+                    ₹{formatAmount(singleService?.price)}
+                  </Text>
                 </View>
 
                 <View
-                  style={{
-                    backgroundColor: '#E44A4A',
-                    marginLeft: 5,
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    paddingHorizontal: 10,
-                    borderTopLeftRadius: 15,
-                    borderBottomRightRadius: 15,
-                  }}>
-                  <Text style={styles.perDay}>per day</Text>
+                  style={
+                    {
+                      // backgroundColor: '#E44A4A',
+                      // marginLeft: 5,
+                      // alignItems: 'center',
+                      // justifyContent: 'center',
+                      // paddingHorizontal: 10,
+                      // borderTopLeftRadius: 15,
+                      // borderBottomRightRadius: 15,
+                    }
+                  }
+                >
+                  <Text style={styles.perDay}>/day</Text>
                 </View>
               </View>
 
@@ -311,14 +391,16 @@ function SingleService() {
                             flex: 1,
                             marginVertical: 3,
                             alignItems: 'center',
-                          }}>
+                          }}
+                        >
                           <View style={{ flex: 0.6 }}>
                             <Text
                               style={{
                                 fontSize: 13,
                                 color: 'black',
                                 fontFamily: 'Montserrat-Medium',
-                              }}>
+                              }}
+                            >
                               {addOn.service_name}
                             </Text>
                           </View>
@@ -328,7 +410,8 @@ function SingleService() {
                                 fontSize: 13,
                                 color: 'black',
                                 fontFamily: 'Montserrat-Medium',
-                              }}>
+                              }}
+                            >
                               <MaterialIcons
                                 name="currency-rupee"
                                 color="black"
@@ -390,7 +473,8 @@ function SingleService() {
           visible={modalVisible}
           animationType="slide"
           transparent={true}
-          onRequestClose={() => setModalVisible(false)}>
+          onRequestClose={() => setModalVisible(false)}
+        >
           <View style={styles.modalContainer}>
             <View style={styles.modalContent}>
               <Text style={styles.modalTitle}>Enquiry Form</Text>
@@ -427,7 +511,8 @@ function SingleService() {
               {/* Close Button */}
               <TouchableOpacity
                 style={styles.closeButton}
-                onPress={isLoading ? null : addEnquiry}>
+                onPress={isLoading ? null : addEnquiry}
+              >
                 {isLoading ? (
                   <ActivityIndicator size="small" color="white" />
                 ) : (
@@ -442,8 +527,8 @@ function SingleService() {
       <View style={styles.bottomContainer}>
         {cartItem !== undefined && (
           <Text style={styles.priceBottom}>
-            {cartItem?.totalPrice} {/* ₹{singleService?.price}{' '} */}
-            <Text style={{ color: THEMECOLOR.mainColor }}>per day</Text>{' '}
+            ₹{formatAmount(cartItem?.totalPrice)}
+            <Text style={{ color: THEMECOLOR.mainColor }}>/day</Text>{' '}
           </Text>
         )}
         {cartItem ? (
@@ -451,7 +536,8 @@ function SingleService() {
             style={styles.bookButton}
             onPress={() =>
               navigation.navigate('BottomTab', { screen: 'My Cart' })
-            }>
+            }
+          >
             <Text style={styles.bookButtonText}>View Cart</Text>
           </TouchableOpacity>
         ) : (
@@ -516,7 +602,8 @@ function SingleService() {
               singleService?.service_category === 'Hotels'
                 ? () => setModalVisible(true)
                 : handleAddToCart
-            }>
+            }
+          >
             <Text style={styles.bookButtonText}>Add to Cart</Text>
           </TouchableOpacity>
         )}
@@ -539,6 +626,23 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     marginTop: 10,
     // paddingHorizontal: 10,
+  },
+  dotsRow: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 8,
+  },
+  dot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: '#d9d9d9',
+    marginHorizontal: 3,
+  },
+  dotActive: {
+    width: 14,
+    backgroundColor: THEMECOLOR.mainColor,
   },
   thumbnailImage: {
     width: 50,
@@ -566,8 +670,8 @@ const styles = StyleSheet.create({
     fontFamily: 'Montserrat-Bold',
   },
   perDay: {
-    fontSize: 10,
-    color: 'white',
+    fontSize: 18,
+    color: 'red',
     fontFamily: 'Montserrat-Medium',
   },
   description: {

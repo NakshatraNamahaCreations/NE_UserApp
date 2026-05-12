@@ -11,6 +11,8 @@ import {
   ActivityIndicator,
   ScrollView,
   StatusBar,
+  KeyboardAvoidingView,
+  Platform,
 } from 'react-native';
 import React, { useEffect, useRef, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
@@ -156,13 +158,21 @@ export default function Register() {
     if (!password) {
       newErrors.password = 'Password is required';
       hasError = true;
-    }
-    if (password.length < 8 || password.length > 16) {
+    } else if (password.length < 8 || password.length > 16) {
       newErrors.password = 'Password must be between 8 and 16 characters.';
       hasError = true;
-    }
-    const hasSpecialChar = /[^A-Za-z0-9]/.test(password);
-    if (!hasSpecialChar) {
+    } else if (!/[A-Z]/.test(password)) {
+      newErrors.password =
+        'Password must contain at least one uppercase letter.';
+      hasError = true;
+    } else if (!/[a-z]/.test(password)) {
+      newErrors.password =
+        'Password must contain at least one lowercase letter.';
+      hasError = true;
+    } else if (!/[0-9]/.test(password)) {
+      newErrors.password = 'Password must contain at least one number.';
+      hasError = true;
+    } else if (!/[^A-Za-z0-9]/.test(password)) {
       newErrors.password =
         'Password must contain at least one special character.';
       hasError = true;
@@ -227,7 +237,16 @@ export default function Register() {
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar translucent barStyle="dark-content" />
-      <ScrollView showsVerticalScrollIndicator={false}>
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
+      >
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={{ paddingBottom: 80 }}
+      >
         <Text style={styles.title}>Create Account</Text>
         <Text
           style={{
@@ -263,6 +282,7 @@ export default function Register() {
             placeholder="Email id"
             placeholderTextColor="gray"
             keyboardType="email-address"
+            maxLength={50}
             value={emailId.toLocaleLowerCase()}
             onChangeText={val => setEmailId(val.toLowerCase())}
           />
@@ -462,6 +482,7 @@ export default function Register() {
           </TouchableOpacity>
         </View>
       </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }

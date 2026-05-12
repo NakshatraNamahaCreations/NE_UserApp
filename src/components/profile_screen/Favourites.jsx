@@ -17,6 +17,7 @@ import { apiUrl } from '../../api-services/api-constants';
 import { useUserContext } from '../../utilities/UserContext';
 import THEMECOLOR from '../../utilities/color';
 import useBackHandler from '../../utilities/useBackHandler';
+import { formatAmount } from '../../utilities/formatAmount';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -107,7 +108,7 @@ function Favourites() {
           </Text>
           <View style={styles.flexing}>
             <Text style={styles.productPrice}>
-              ₹{item.product_price}{' '}
+              ₹{formatAmount(item.product_price)}
               <Text
                 style={{
                   fontSize: 9,
@@ -116,7 +117,7 @@ function Favourites() {
                   fontFamily: 'Montserrat-Bold',
                 }}
               >
-                Per Day
+                /day
               </Text>
             </Text>
             <TouchableOpacity onPress={() => handleRemoveWishlist(item._id)}>

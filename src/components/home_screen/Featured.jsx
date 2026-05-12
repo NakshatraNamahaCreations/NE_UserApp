@@ -13,6 +13,7 @@ import StarRating from '../Ratings/StarRating';
 import {useProductContext} from '../../utilities/AvailableProduct';
 import FastImage from 'react-native-fast-image';
 import THEMECOLOR from '../../utilities/color';
+import {formatAmount} from '../../utilities/formatAmount';
 // import moment from 'moment';
 
 function Featured() {
@@ -73,7 +74,7 @@ function Featured() {
           </Text>
           <View style={styles.row}>
             <Text style={styles.productPrice}>
-              ₹{item.product_price}{' '}
+              ₹{formatAmount(item.product_price)}
               <Text
                 style={{
                   fontSize: 9,
@@ -81,10 +82,10 @@ function Featured() {
                   marginVertical: 3,
                   fontFamily: 'Montserrat-Bold',
                 }}>
-                Per Day
+                /day
               </Text>
             </Text>
-            <Text style={styles.mrp_rate}>₹{item.mrp_rate}</Text>
+            <Text style={styles.mrp_rate}>₹{formatAmount(item.mrp_rate)}</Text>
 
             <View style={styles.ratingContainer}>
               <StarRating rating={parseFloat(averageRating)} />

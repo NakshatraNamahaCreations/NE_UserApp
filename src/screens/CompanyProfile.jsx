@@ -300,6 +300,16 @@ const CompanyProfile = () => {
       !gstNumber
     ) {
       errorMessage = 'GST Number is required.';
+    } else if (
+      [
+        'Private Limited',
+        'Limited',
+        'Proprietorship',
+        'Partnership & LLP',
+      ].includes(selectedCategory) &&
+      gstNumber.endsWith('0')
+    ) {
+      errorMessage = 'GST Number cannot end with 0.';
     }
 
     // Validate PAN Number for specific categories
@@ -539,8 +549,17 @@ const CompanyProfile = () => {
               style={[styles.input]}
               placeholder="GST Number *"
               placeholderTextColor="gray"
+              maxLength={15}
+              autoCapitalize="characters"
+              autoCorrect={false}
               value={gstNumber}
-              onChangeText={gst => setGSTNumber(gst)}
+              onChangeText={gst => {
+                let val = gst.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+                if (val.length === 15 && val.endsWith('0')) {
+                  val = val.slice(0, 14);
+                }
+                setGSTNumber(val);
+              }}
             />
           </Animated.View>
         )}

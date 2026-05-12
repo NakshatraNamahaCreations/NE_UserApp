@@ -8,13 +8,13 @@ import {
   Pressable,
   StatusBar,
 } from 'react-native';
-import React, {useEffect, useState} from 'react';
-import {useNavigation, useRoute} from '@react-navigation/native';
+import React, { useEffect, useState } from 'react';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import axios from 'axios';
-import {apiUrl} from '../../api-services/api-constants';
+import { apiUrl } from '../../api-services/api-constants';
 import useBackHandler from '../../utilities/useBackHandler';
-import {SafeAreaView} from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 function ServiceList() {
   useBackHandler();
@@ -77,21 +77,22 @@ function ServiceList() {
   console.log('serviceListData', serviceListData);
 
   return (
-    <SafeAreaView style={{backgroundColor: '#f3f3f3', flex: 1}}>
+    <SafeAreaView style={{ backgroundColor: '#f3f3f3', flex: 1 }}>
       <StatusBar translucent barStyle="dark-content" />
-      {/* <View
+      <View
         style={{
           padding: 15,
           backgroundColor: 'white',
           elevation: 4,
           flexDirection: 'row',
-        }}>
+        }}
+      >
         <TouchableOpacity onPress={() => navigation.goBack()}>
           <AntDesign
             name="arrowleft"
             size={20}
             color="black"
-            style={{marginTop: 4}}
+            style={{ marginTop: 4 }}
           />
         </TouchableOpacity>
         <Text
@@ -100,11 +101,12 @@ function ServiceList() {
             color: 'black',
             fontSize: 18,
             marginLeft: 10,
-          }}>
+          }}
+        >
           {' '}
           Services
         </Text>
-      </View> */}
+      </View>
 
       <ScrollView>
         <TextInput
@@ -124,6 +126,7 @@ function ServiceList() {
             borderWidth: 1,
             height: 45,
             marginBottom: 10,
+            marginTop: 10,
           }}
         />
 
@@ -134,7 +137,8 @@ function ServiceList() {
             justifyContent: 'flex-start',
             gap: 10,
             paddingHorizontal: 10,
-          }}>
+          }}
+        >
           {filteredService.map((ele, index) => (
             <Pressable
               key={`${ele._id}-${index}`}
@@ -154,7 +158,8 @@ function ServiceList() {
                 // elevation: 1,
                 // backgroundColor: 'white',
                 // backgroundColor: colorPalette[index % colorPalette.length],
-              }}>
+              }}
+            >
               <Image
                 source={{
                   uri: ele.service_image,

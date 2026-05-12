@@ -279,7 +279,16 @@ const CompanyDetails = ({route}) => {
             placeholder="GST Number (Optional)"
             placeholderTextColor="gray"
             value={gst}
-            onChangeText={text => setgst(text)}
+            maxLength={15}
+            autoCapitalize="characters"
+            autoCorrect={false}
+            onChangeText={text => {
+              let val = text.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+              if (val.length === 15 && val.endsWith('0')) {
+                val = val.slice(0, 14);
+              }
+              setgst(val);
+            }}
             // activeUnderlineColor="#ea5362"
           />
         </View>

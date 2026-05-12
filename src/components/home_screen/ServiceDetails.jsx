@@ -8,34 +8,35 @@ import {
   StatusBar,
   StyleSheet,
   Text,
-  TextInput, 
+  TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, {useEffect, useState} from 'react';
-import {useNavigation, useRoute} from '@react-navigation/native';
+import React, { useEffect, useState } from 'react';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import THEMECOLOR from '../../utilities/color';
-import {apiUrl} from '../../api-services/api-constants';
+import { apiUrl } from '../../api-services/api-constants';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import axios from 'axios';
-import {useDispatch, useSelector} from 'react-redux';
-import {clearServiceCart} from '../../state-management/serviceCartSlice';
-import {useUserContext} from '../../utilities/UserContext';
-import {ServiceLoaderList} from '../Loaders/ContentLoader';
-import {Modal} from 'react-native-paper';
+import { useDispatch, useSelector } from 'react-redux';
+import { clearServiceCart } from '../../state-management/serviceCartSlice';
+import { useUserContext } from '../../utilities/UserContext';
+import { ServiceLoaderList } from '../Loaders/ContentLoader';
+import { Modal } from 'react-native-paper';
 import useBackHandler from '../../utilities/useBackHandler';
-import {SafeAreaView} from 'react-native-safe-area-context';
-import {useDateContext} from '../../utilities/DateSelection';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useDateContext } from '../../utilities/DateSelection';
+import { formatAmount } from '../../utilities/formatAmount';
 
 export default function ServiceDetails() {
   useBackHandler();
   const route = useRoute();
   const navigation = useNavigation();
   const serviceData = route.params.serviceDetails || null;
-  const {userDataFromContext} = useUserContext();
-  const {dateSelection} = useDateContext();
+  const { userDataFromContext } = useUserContext();
+  const { dateSelection } = useDateContext();
   const [isModalVisible, setModalVisible] = useState(false);
   const [servicesList, setServicesList] = useState([]);
   const [rating, setRating] = useState(0);
@@ -92,7 +93,7 @@ export default function ServiceDetails() {
     try {
       const response = await axios.get(
         `${apiUrl.BASEURL}${apiUrl.GET_SERVICES_BY_VENDOR_ID}${vendorId}`,
-        {signal: controller.signal},
+        { signal: controller.signal },
       );
 
       if (response.data?.service) {
@@ -198,7 +199,7 @@ export default function ServiceDetails() {
         url: `${apiUrl.WRITE_VENDORS_REVIEW}${serviceData._id}`,
         method: 'put',
         baseURL: apiUrl.BASEURL,
-        headers: {'Content-Type': 'application/json'},
+        headers: { 'Content-Type': 'application/json' },
         data: {
           user_id: userDataFromContext?._id,
           user_name: userDataFromContext?.username,
@@ -211,7 +212,7 @@ export default function ServiceDetails() {
       if (response.status === 200) {
         Alert.alert(
           'Thanks for sharing your rating with us and the community!',
-        ); 
+        );
         setRating(0);
         setReviewTitle('');
         setReviewDescription('');
@@ -250,7 +251,7 @@ export default function ServiceDetails() {
   };
 
   return (
-    <SafeAreaView style={{height: '100%', backgroundColor: 'white'}}>
+    <SafeAreaView style={{ height: '100%', backgroundColor: 'white' }}>
       <StatusBar translucent barStyle="dark-content" />
       <View
         style={{
@@ -261,7 +262,8 @@ export default function ServiceDetails() {
           borderBottomColor: 'transparent',
           paddingVertical: 10,
           paddingHorizontal: 10,
-        }}>
+        }}
+      >
         <View
           style={{
             flexDirection: 'row',
@@ -269,10 +271,12 @@ export default function ServiceDetails() {
             alignItems: 'center',
             paddingHorizontal: 10,
             paddingVertical: 5,
-          }}>
+          }}
+        >
           <TouchableOpacity
-            style={{marginRight: 25}}
-            onPress={() => navigation.goBack()}>
+            style={{ marginRight: 25 }}
+            onPress={() => navigation.goBack()}
+          >
             <Ionicons name="arrow-back" size={23} color="black" />
           </TouchableOpacity>
 
@@ -294,22 +298,26 @@ export default function ServiceDetails() {
             borderBottomRightRadius: 20,
             padding: 15,
             paddingTop: 25,
-          }}>
+          }}
+        >
           <View
             style={{
               flexDirection: 'row',
               alignItems: 'center',
-            }}>
+            }}
+          >
             <View
               style={{
                 flex: 0.5,
                 marginRight: 10,
-              }}>
+              }}
+            >
               <Text style={styles.profileText}>{serviceData?.shop_name} </Text>
               <View
                 style={{
                   justifyContent: 'space-between',
-                }}>
+                }}
+              >
                 <Text style={styles.profileHelperText}>
                   {serviceData?.address[0]?.cityDownVillage}
                 </Text>
@@ -321,7 +329,8 @@ export default function ServiceDetails() {
                   fontFamily: 'Montserrat-SemiBold',
                   marginRight: 10,
                   marginTop: 8,
-                }}>
+                }}
+              >
                 <MaterialCommunityIcons
                   name={'star-box'}
                   size={20}
@@ -339,7 +348,8 @@ export default function ServiceDetails() {
                     marginTop: 5,
                     textDecorationStyle: 'solid',
                     textDecorationLine: 'underline',
-                  }}>
+                  }}
+                >
                   Write Review
                 </Text>
               </TouchableOpacity>
@@ -350,7 +360,8 @@ export default function ServiceDetails() {
                 flex: 0.5,
                 justifyContent: 'flex-end',
                 alignItems: 'flex-end',
-              }}>
+              }}
+            >
               <Image
                 style={{
                   width: 70,
@@ -371,7 +382,8 @@ export default function ServiceDetails() {
             textAlign: 'center',
             fontFamily: 'Montserrat-Bold',
             marginVertical: 15,
-          }}>
+          }}
+        >
           <Ionicons name="flower-outline" size={10} color="black" /> SERVICES{' '}
           <Ionicons name="flower-outline" size={10} color="black" />
         </Text>
@@ -380,7 +392,7 @@ export default function ServiceDetails() {
             data={[1, 2]}
             keyExtractor={(item, index) => `${item._id}-${index}`}
             renderItem={() => <ServiceLoaderList />}
-            style={{marginLeft: 7}}
+            style={{ marginLeft: 7 }}
           />
         ) : (
           <View>
@@ -389,14 +401,15 @@ export default function ServiceDetails() {
                 item => item.id === ele._id,
               );
               return (
-                <Pressable key={ele._id} style={{marginBottom: 10}}>
+                <Pressable key={ele._id} style={{ marginBottom: 10 }}>
                   <View
                     style={{
                       flexDirection: 'row',
                       padding: 10,
                       backgroundColor: 'white',
-                    }}>
-                    <View style={{flex: 0.5}}>
+                    }}
+                  >
+                    <View style={{ flex: 0.5 }}>
                       <Text
                         numberOfLines={2}
                         style={{
@@ -404,7 +417,8 @@ export default function ServiceDetails() {
                           fontSize: 14,
                           marginBottom: 1,
                           fontFamily: 'Montserrat-SemiBold',
-                        }}>
+                        }}
+                      >
                         {ele.service_name}
                       </Text>
                       <Text
@@ -413,8 +427,9 @@ export default function ServiceDetails() {
                           color: 'black',
                           fontFamily: 'Montserrat-SemiBold',
                           marginTop: 5,
-                        }}>
-                        ₹{ele.price}
+                        }}
+                      >
+                        ₹{formatAmount(ele.price)}/day
                       </Text>
                       <Text
                         style={{
@@ -424,7 +439,8 @@ export default function ServiceDetails() {
                           marginTop: 5,
                         }}
                         numberOfLines={2}
-                        ellipsizeMode={'tail'}>
+                        ellipsizeMode={'tail'}
+                      >
                         {ele.service_description}
                       </Text>
                     </View>
@@ -432,7 +448,8 @@ export default function ServiceDetails() {
                       style={{
                         flex: 0.5,
                         alignItems: 'flex-end',
-                      }}>
+                      }}
+                    >
                       {ele.additional_images &&
                       ele.additional_images.length > 0 ? (
                         <Image
@@ -455,20 +472,22 @@ export default function ServiceDetails() {
                             borderRadius: 15,
                             borderColor: '#9b9b9b',
                             borderWidth: 1,
-                          }}>
+                          }}
+                        >
                           <Text
                             style={{
                               color: 'black',
                               fontSize: 12,
                               textAlign: 'center',
-                            }}>
+                            }}
+                          >
                             {' '}
                             No image available
                           </Text>
                         </View>
                       )}
-                      
-                      <TouchableOpacity 
+
+                      <TouchableOpacity
                         onPress={() =>
                           navigation.navigate('singleservice', {
                             singleService: ele,
@@ -482,15 +501,17 @@ export default function ServiceDetails() {
                           height: 30,
                           paddingTop: 5,
                           marginTop: 5,
-                          width: 80, 
-                        }}>
+                          width: 80,
+                        }}
+                      >
                         <Text
                           style={{
                             fontSize: 12,
                             color: 'white',
                             fontFamily: 'Montserrat-Medium',
                             textAlign: 'center',
-                          }}>
+                          }}
+                        >
                           View
                         </Text>
                       </TouchableOpacity>
@@ -503,7 +524,8 @@ export default function ServiceDetails() {
                         borderColor: 'black',
                         borderStyle: 'dotted',
                         margin: 10,
-                      }}></View>
+                      }}
+                    ></View>
                   )}
                 </Pressable>
               );
@@ -512,147 +534,156 @@ export default function ServiceDetails() {
         )}
       </ScrollView>
       {/* review modal */}
-      <Modal visible={isModalVisible} 
-      style={{backgroundColor: 'white'}}> 
-          <ScrollView>
-            <View
+      <Modal visible={isModalVisible} style={{ backgroundColor: 'white' }}>
+        <ScrollView>
+          <View
+            style={{
+              paddingHorizontal: 20,
+            }}
+          >
+            <Image
               style={{
-                 paddingHorizontal: 20,
-              }}>
-              <Image
+                width: 100,
+                height: 100,
+                borderRadius: 50,
+                alignSelf: 'center',
+              }}
+              source={{
+                uri: `${serviceData.shop_image_or_logo}`,
+              }}
+            />
+            <View style={{ marginVertical: 15 }}>
+              <Text
                 style={{
-                  width: 100,
-                  height: 100,
-                  borderRadius: 50,
-                  alignSelf: 'center',
+                  fontSize: 18,
+                  color: 'black',
+                  textAlign: 'center',
+                  fontFamily: 'Montserrat-SemiBold',
                 }}
-                source={{
-                  uri: `${serviceData.shop_image_or_logo}`,
+              >
+                {`How was your shopping with ${serviceData.shop_name}?`}
+              </Text>
+              <Text
+                style={{
+                  fontSize: 14,
+                  marginTop: 10,
+                  color: 'black',
+                  textAlign: 'center',
+                  fontFamily: 'Montserrat-Medium',
                 }}
-              />
-              <View style={{marginVertical: 15}}>
-                <Text
-                  style={{
-                    fontSize: 18,
-                    color: 'black',
-                    textAlign: 'center',
-                    fontFamily: 'Montserrat-SemiBold',
-                  }}>
-                  {`How was your shopping with ${serviceData.shop_name}?`}
-                </Text>
-                <Text
-                  style={{
-                    fontSize: 14,
-                    marginTop: 10,
-                    color: 'black',
-                    textAlign: 'center',
-                    fontFamily: 'Montserrat-Medium',
-                  }}>
-                  Rate your experience
-                </Text>
-                <View
-                  style={{
-                    flexDirection: 'row',
-                    justifyContent: 'center',
-                    marginTop: 15,
-                  }}>
-                  {Array.from({length: 5}).map((_, index) => (
-                    <TouchableOpacity
-                      key={index}
-                      onPress={() => setRating(index + 1)}>
-                      <AntDesign
-                        name={rating > index ? 'star' : 'staro'}
-                        size={25}
-                        color={rating > index ? '#ea5362' : '#ea5362'}
-                      />
-                    </TouchableOpacity>
-                  ))}
-                </View>
-                
-                <Text
-                  style={{
-                    color: 'black',
-                    fontSize: 14,
-                    fontFamily: 'Montserrat-SemiBold',
-                    marginTop: 30,
-                  }}>
-                  Write your review
-                </Text>
-                <TextInput
-                  style={{
-                    backgroundColor: 'transparent',
-                    borderRadius: 6,
-                    borderWidth: 1,
-                    borderColor: '#b7b4b4',
-                    color: 'black',
-                    fontSize: 13,
-                    padding: 10,
-                    // marginBottom: 10,
-                    fontFamily: 'Montserrat-Medium',
-                    marginVertical: 10,
-                    textAlignVertical: 'top',
-                  }}
-                  placeholderTextColor="#a1a1a1"
-                  // placeholder="What did you use this product for?"
-                  multiline
-                  numberOfLines={4}
-                  // maxLength={40}
-                  value={reviewDescription}
-                  onChangeText={revDesc => setReviewDescription(revDesc)}
-                />
+              >
+                Rate your experience
+              </Text>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  justifyContent: 'center',
+                  marginTop: 15,
+                }}
+              >
+                {Array.from({ length: 5 }).map((_, index) => (
+                  <TouchableOpacity
+                    key={index}
+                    onPress={() => setRating(index + 1)}
+                  >
+                    <AntDesign
+                      name={rating > index ? 'star' : 'staro'}
+                      size={25}
+                      color={rating > index ? '#ea5362' : '#ea5362'}
+                    />
+                  </TouchableOpacity>
+                ))}
               </View>
-            </View>
-            <View
-              style={{
-                marginBottom: 20,
-              }}>
-              <Pressable
+
+              <Text
                 style={{
-                  backgroundColor: THEMECOLOR.mainColor,
-                  paddingVertical: 15,
-                  borderRadius: 7,
-                  // elevation: 3,
-                  marginHorizontal: 50,
+                  color: 'black',
+                  fontSize: 14,
+                  fontFamily: 'Montserrat-SemiBold',
+                  marginTop: 30,
                 }}
-                disabled={isReviewAdded}
-                onPress={isReviewAdded ? null : writeReview}>
-                {isReviewAdded ? (
-                  <ActivityIndicator color="white" size={'small'} /> // Show loader
-                ) : (
-                  <Text
-                    style={{
-                      color: 'white',
-                      fontSize: 15,
-                      fontFamily: 'Montserrat-SemiBold',
-                      textAlign: 'center',
-                    }}>
-                    Submit
-                  </Text>
-                )}
-              </Pressable>
-              <Pressable
+              >
+                Write your review
+              </Text>
+              <TextInput
                 style={{
-                  backgroundColor: '#f0f0f0',
-                  paddingVertical: 15,
-                  borderRadius: 7,
-                  // elevation: 3,
+                  backgroundColor: 'transparent',
+                  borderRadius: 6,
+                  borderWidth: 1,
+                  borderColor: '#b7b4b4',
+                  color: 'black',
+                  fontSize: 13,
+                  padding: 10,
+                  // marginBottom: 10,
+                  fontFamily: 'Montserrat-Medium',
                   marginVertical: 10,
-                  marginHorizontal: 50,
+                  textAlignVertical: 'top',
                 }}
-                onPress={closeModal}>
+                placeholderTextColor="#a1a1a1"
+                // placeholder="What did you use this product for?"
+                multiline
+                numberOfLines={4}
+                // maxLength={40}
+                value={reviewDescription}
+                onChangeText={revDesc => setReviewDescription(revDesc)}
+              />
+            </View>
+          </View>
+          <View
+            style={{
+              marginBottom: 20,
+            }}
+          >
+            <Pressable
+              style={{
+                backgroundColor: THEMECOLOR.mainColor,
+                paddingVertical: 15,
+                borderRadius: 7,
+                // elevation: 3,
+                marginHorizontal: 50,
+              }}
+              disabled={isReviewAdded}
+              onPress={isReviewAdded ? null : writeReview}
+            >
+              {isReviewAdded ? (
+                <ActivityIndicator color="white" size={'small'} /> // Show loader
+              ) : (
                 <Text
                   style={{
-                    color: 'black',
+                    color: 'white',
                     fontSize: 15,
                     fontFamily: 'Montserrat-SemiBold',
                     textAlign: 'center',
-                  }}>
-                  Cancel
+                  }}
+                >
+                  Submit
                 </Text>
-              </Pressable>
-            </View>
-          </ScrollView>
-       
+              )}
+            </Pressable>
+            <Pressable
+              style={{
+                backgroundColor: '#f0f0f0',
+                paddingVertical: 15,
+                borderRadius: 7,
+                // elevation: 3,
+                marginVertical: 10,
+                marginHorizontal: 50,
+              }}
+              onPress={closeModal}
+            >
+              <Text
+                style={{
+                  color: 'black',
+                  fontSize: 15,
+                  fontFamily: 'Montserrat-SemiBold',
+                  textAlign: 'center',
+                }}
+              >
+                Cancel
+              </Text>
+            </Pressable>
+          </View>
+        </ScrollView>
       </Modal>
     </SafeAreaView>
   );

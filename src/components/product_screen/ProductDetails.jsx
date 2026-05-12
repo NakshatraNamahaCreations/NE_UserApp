@@ -33,6 +33,7 @@ import {
   removeFromCart,
 } from '../../state-management/cartSlice';
 import THEMECOLOR from '../../utilities/color';
+import { formatAmount } from '../../utilities/formatAmount';
 import {
   addTechToCart,
   removeTechFromCart,
@@ -616,12 +617,14 @@ function ProductDetails() {
 
             <View style={styles.priceRow}>
               <Text style={styles.productPrice}>
-                ₹{product?.product_price || 0}
+                ₹{formatAmount(product?.product_price || 0)}
               </Text>
-              <Text style={styles.productMrp}>₹{product?.mrp_rate || 0}</Text>
-              <View style={styles.perDayBadge}>
-                <Text style={styles.perDayText}>per day</Text>
-              </View>
+              <Text style={styles.productMrp}>
+                ₹{formatAmount(product?.mrp_rate || 0)}
+              </Text>
+              {/* <View style={styles.perDayBadge}> */}
+              <Text style={styles.perDayText}> / day</Text>
+              {/* </View> */}
             </View>
 
             <View style={styles.ratingRow}>
@@ -776,7 +779,7 @@ const styles = StyleSheet.create({
     fontFamily: 'Montserrat-Medium',
     textDecorationLine: 'line-through',
     marginLeft: 5,
-    marginTop: 7,
+    // marginTop: 7,
   },
   perDayBadge: {
     backgroundColor: '#E44A4A',
@@ -789,7 +792,7 @@ const styles = StyleSheet.create({
   },
   perDayText: {
     fontSize: 10,
-    color: 'white',
+    color: 'red',
     fontFamily: 'Montserrat-Medium',
   },
   ratingRow: {
